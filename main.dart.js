@@ -38731,7 +38731,7 @@ X.lt.prototype={}
 E.JU.prototype={}
 F.vN.prototype={
 E:function(a){var t=null,s=K.bx(a).ab,r=B.dz(s.a),q=B.dz(s.b),p=B.dz(s.c),o=B.dz(s.d),n=B.dz(s.e),m=B.dz(s.f),l=B.dz(s.r),k=B.dz(s.y),j=B.dz(s.z),i=B.dz(s.Q),h=B.dz(s.ch),g=B.dz(s.x)
-return new S.oj(new U.oU(t),"Flutter Demo",X.Wl(t,C.cb,R.T4(j,k,t,t,h,i,o,p,q,r,n,t,t,t,t,t,t,B.dz(s.cx),l,g,t,t,m)),!1,t)}}
+return new S.oj(new U.oU(t),"Shubham Kumar",X.Wl(t,C.cb,R.T4(j,k,t,t,h,i,o,p,q,r,n,t,t,t,t,t,t,B.dz(s.cx),l,g,t,t,m)),!1,t)}}
 N.Rg.prototype={
 $0:function(){return P.aH([T.co("https://codechef.com/users/shubhamkumar27")],u.X)},
 $S:4}
@@ -38748,16 +38748,16 @@ N.Dk.prototype={
 E:function(a){var t=null,s=F.aa(a,!1).a,r=L.bR("About Me",A.aN(t,t,t,t,t,t,t,t,t,t,t,40,t,C.q,t,t,!0,t,t,t,t,t,t)),q=T.dL(t,t,C.X,!0,t,Q.dk(t,A.aN(t,t,C.j,t,t,t,t,t,t,t,t,F.aa(a,!1).a.a*0.015,t,t,t,t,!0,t,t,t,t,t,t),"I am a passionate programmer and a tech enthusiast who is always open to explore new technologies. I have worked on various projects related to Django, Flutter and Internet of things. Also, I have recently started exploring the field of Competitive programming. Currently, I am a Junior at Maharaja Agrasen Institute of Technology with a Bachelors of Technology focussed on Electronics and Communication Engineering."),C.jy,t,t,1,C.P),p=L.bR("Competitive Profile",A.aN(t,t,C.j,t,t,t,t,t,t,t,t,20,t,C.q,t,t,!0,t,t,t,t,t,t)),o=F.aa(a,!1).a,n=u.p
 s=M.aG(t,T.cq(H.b([r,new T.a5(t,10,t,t),q,new T.a5(t,10,t,t),p,new T.a5(t,10,t,t),M.aG(t,T.cz($.U7(),C.ir),t,t,t,t,t,t,t,t,o.a*0.2)],n),C.fY,C.V),t,t,t,t,t,t,t,t,s.a*0.4)
 o=F.aa(a,!1).a
-return M.aG(t,T.cz(H.b([s,M.aG(t,U.iO(t,t,new L.cR("sde.png")),t,t,t,t,t,t,new V.an(40,0,40,0),t,o.a*0.4)],n),C.ir),t,t,t,t,t,t,new V.an(35,20,35,20),t,t)}}
+return M.aG(t,T.cz(H.b([s,M.aG(t,U.iO(t,t,new L.cR("images/sde.png")),t,t,t,t,t,t,new V.an(40,0,40,0),t,o.a*0.4)],n),C.ir),t,t,t,t,t,t,new V.an(35,20,35,20),t,t)}}
 N.Df.prototype={
 E:function(a){var t,s=null,r=L.bR("About Me",A.aN(s,s,C.vk,s,s,s,s,s,s,s,s,30,s,C.q,s,s,!0,s,s,s,s,s,s)),q=T.dL(s,s,C.X,!0,s,Q.dk(s,A.aN(s,s,C.j,s,s,s,s,s,s,s,s,20,s,s,s,s,!0,s,s,s,s,s,s),"I am a passionate programmer and a tech enthusiast who is always open to explore new technologies. I have worked on various projects related to Django, Flutter and Internet of things. Also, I have recently started exploring the field of Competitive programming. Currently, I am a Junior at Maharaja Agrasen Institute of Technology with a Bachelors of Technology focussed on Electronics and Communication Engineering."),C.jy,s,s,1,C.P),p=L.bR("Competitive Profile",A.aN(s,s,C.j,s,s,s,s,s,s,s,s,20,s,C.q,s,s,!0,s,s,s,s,s,s)),o=new P.ao(10,10)
 o=S.d8(F.n5(C.b3,1),new K.aI(o,o,o,o),s,s,s,s,C.D)
 t=F.aa(a,!1).a
 t=M.aG(s,T.cz($.U7(),C.dY),s,s,o,s,s,s,new V.an(0,10,0,10),s,t.a*0.7)
 o=F.aa(a,!1).a
-return M.aG(s,T.cq(H.b([new T.a5(s,10,s,s),r,new T.a5(s,10,s,s),q,new T.a5(s,10,s,s),p,new T.a5(s,10,s,s),t,new T.a5(s,30,s,s),M.aG(s,U.iO(s,s,new L.cR("sde.png")),s,s,s,s,s,s,s,s,o.a*0.7)],u.p),C.aa,C.V),s,s,s,s,s,s,new V.an(0,20,0,20),s,s)}}
+return M.aG(s,T.cq(H.b([new T.a5(s,10,s,s),r,new T.a5(s,10,s,s),q,new T.a5(s,10,s,s),p,new T.a5(s,10,s,s),t,new T.a5(s,30,s,s),M.aG(s,U.iO(s,s,new L.cR("images/sde.png")),s,s,s,s,s,s,s,s,o.a*0.7)],u.p),C.aa,C.V),s,s,s,s,s,s,new V.an(0,20,0,20),s,s)}}
 D.Da.prototype={
-E:function(a){var t=null,s=S.d8(t,t,t,t,t,X.Sh(C.au,C.n7,new L.cR("11.jpg"),t),C.D),r=u.p
+E:function(a){var t=null,s=S.d8(t,t,t,t,t,X.Sh(C.au,C.n7,new L.cR("images/11.jpg"),t),C.D),r=u.p
 return M.aG(t,T.cq(H.b([L.bR("Contact",A.aN(t,t,t,t,t,t,t,t,t,t,t,30,t,C.q,t,t,!0,t,t,t,t,t,t)),new T.a5(t,10,t,t),T.cz(this.c,C.bf),new T.a5(t,10,t,t),T.cz(H.b([L.ea(C.u6,Math.min(F.aa(a,!1).a.a*0.04,20)),L.bR("+91 8700406199  |  ",A.aN(t,t,t,t,t,t,t,t,t,t,t,Math.min(F.aa(a,!1).a.a*0.04,20),t,C.q,t,t,!0,t,t,t,t,t,t)),L.ea(C.u5,Math.min(F.aa(a,!1).a.a*0.04,20)),L.bR(" Delhi. India",A.aN(t,t,t,t,t,t,t,t,t,t,t,Math.min(F.aa(a,!1).a.a*0.04,20),t,C.q,t,t,!0,t,t,t,t,t,t))],r),C.bf),new T.a5(t,10,t,t),L.bR("Made with \u2764 by Shubham  |  \xa9Shubham Kumar 2020",A.aN(t,t,t,t,t,t,t,t,t,t,t,Math.min(F.aa(a,!1).a.a*0.03,20),t,C.q,t,t,!0,t,t,t,t,t,t)),new T.a5(t,20,t,t)],r),C.aa,C.V),t,t,s,t,t,t,t,t,t)}}
 D.Rt.prototype={
 $0:function(){return P.aH([T.co("https://github.com/shubhamkumar27")],u.X)},
@@ -38789,10 +38789,10 @@ E:function(a){if(F.aa(a,!1).a.a<800)return new M.De(null)
 else return new M.Dj(null)}}
 M.De.prototype={
 E:function(a){var t=null
-return M.aG(t,T.cq(H.b([L.bR("Experience",A.aN(t,t,C.j,t,t,t,t,t,t,t,t,30,t,C.q,t,t,!0,t,t,t,t,t,t)),new T.a5(t,10,t,t),new M.mD("crio.jpg","Student Developer","Crio.Do","",t),new T.a5(t,10,t,t),new M.mD("opengenus.png","Algorithm & Data Structures Developer","Opengenus Foundation","https://iq.opengenus.org/author/shubham-kumar/",t),new T.a5(t,10,t,t),new M.mD("robodatics.png","Electronics and Automation Intern","RoboDatics","https://drive.google.com/open?id=1-Yi1Ji2ZZo4wcAD6O7zDmkU6BkFC8hcl",t)],u.p),C.aa,C.bf),t,t,t,t,t,t,new V.an(5,0,5,0),t,t)}}
+return M.aG(t,T.cq(H.b([L.bR("Experience",A.aN(t,t,C.j,t,t,t,t,t,t,t,t,30,t,C.q,t,t,!0,t,t,t,t,t,t)),new T.a5(t,10,t,t),new M.mD("images/crio.jpg","Student Developer","Crio.Do","",t),new T.a5(t,10,t,t),new M.mD("images/opengenus.png","Algorithm & Data Structures Developer","Opengenus Foundation","https://iq.opengenus.org/author/shubham-kumar/",t),new T.a5(t,10,t,t),new M.mD("images/robodatics.png","Electronics and Automation Intern","RoboDatics","https://drive.google.com/open?id=1-Yi1Ji2ZZo4wcAD6O7zDmkU6BkFC8hcl",t)],u.p),C.aa,C.bf),t,t,t,t,t,t,new V.an(5,0,5,0),t,t)}}
 M.Dj.prototype={
 E:function(a){var t=null
-return M.aG(t,T.cz(H.b([new M.mE("crio.jpg","Student Developer","Crio.Do","",t),new T.a5(5,t,t,t),new M.mE("opengenus.png","Algorithm & Data Structures Developer","Opengenus Foundation","https://iq.opengenus.org/author/shubham-kumar/",t),new T.a5(5,t,t,t),new M.mE("robodatics.png","Electronics and Automation Intern","RoboDatics","https://drive.google.com/open?id=1-Yi1Ji2ZZo4wcAD6O7zDmkU6BkFC8hcl",t)],u.p),C.dY),t,t,t,t,t,t,new V.an(15,0,15,0),t,t)}}
+return M.aG(t,T.cz(H.b([new M.mE("images/crio.jpg","Student Developer","Crio.Do","",t),new T.a5(5,t,t,t),new M.mE("images/opengenus.png","Algorithm & Data Structures Developer","Opengenus Foundation","https://iq.opengenus.org/author/shubham-kumar/",t),new T.a5(5,t,t,t),new M.mE("images/robodatics.png","Electronics and Automation Intern","RoboDatics","https://drive.google.com/open?id=1-Yi1Ji2ZZo4wcAD6O7zDmkU6BkFC8hcl",t)],u.p),C.dY),t,t,t,t,t,t,new V.an(15,0,15,0),t,t)}}
 M.mD.prototype={
 E:function(a){var t,s,r,q,p,o,n,m,l=this,k=null,j=new P.ao(10,10)
 j=S.d8(F.n5(C.b3,1),new K.aI(j,j,j,j),k,k,k,k,C.D)
@@ -38823,7 +38823,7 @@ M.Rf.prototype={
 $0:function(){return P.aH([T.co(this.a.f)],u.X)},
 $S:4}
 N.vp.prototype={
-E:function(a){var t,s,r,q,p,o,n=null,m="profile.jpg",l="Hi !   I am",k="Shubham Kumar",j="Software Developer | Python Programmer",i=u.p,h=H.b([],i)
+E:function(a){var t,s,r,q,p,o,n=null,m="images/profile.jpg",l="Hi !   I am",k="Shubham Kumar",j="Software Developer | Python Programmer",i=u.p,h=H.b([],i)
 h.push(new T.a5(n,20,n,n))
 t=u.xq
 s=this.c
@@ -38903,18 +38903,18 @@ $S:55}
 U.oU.prototype={
 aO:function(){return new U.B9(C.r)}}
 U.B9.prototype={
-E:function(a){var t=null,s=S.d8(t,t,t,t,t,X.Sh(C.jI,C.n8,new L.cR("1.jpg"),t),C.D),r=u.p
+E:function(a){var t=null,s=S.d8(t,t,t,t,t,X.Sh(C.jI,C.n8,new L.cR("images/1.jpg"),t),C.D),r=u.p
 s=M.aG(t,new N.vp(H.b([B.fs(C.j,L.ea(C.nP,t),40,new N.Is()),B.fs(C.j,L.ea(C.nR,t),40,new N.It()),B.fs(C.j,L.ea(C.nO,t),40,new N.Iu()),B.fs(C.j,L.ea(C.nQ,t),40,new N.Iv()),B.fs(C.j,L.ea(C.nS,t),40,new N.Iw())],r),t),t,t,s,t,t,t,t,t,t)
 return new M.pe(M.aG(t,T.y4(C.fP,H.b([new E.xM(!0,s,t),new V.vT(t)],r),C.fH),t,t,t,t,t,t,t,t,t),t)}}
 N.wO.prototype={
 E:function(a){if(F.aa(a,!1).a.a<800)return new N.Dg(null)
 else return new N.Dh(null)}}
 N.Dg.prototype={
-E:function(a){var t=null,s="Flutter",r="tkinter.png",q=u.p
-return M.aG(t,T.cq(H.b([new T.kf(C.au,t,t,L.bR("Projects",A.aN(t,t,C.j,t,t,t,t,t,t,t,t,30,t,C.q,t,t,!0,t,t,t,t,t,t)),t),new T.a5(t,20,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,"flutter.jpg","Covid 19 tracker","https://github.com/shubhamkumar27/Covid_19_flutter_app"),new T.a5(5,t,t,t),N.hd(0.35,0.03,0.02,"Django","django.jpg","Visitor Management System","https://github.com/shubhamkumar27/Django-Visitor-Management-System")],q),C.dX),new T.a5(t,10,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,r,"Face Recognition Based Attendance System","https://github.com/shubhamkumar27/Face_recognition_based_attendance_system"),new T.a5(5,t,t,t),N.hd(0.35,0.03,0.02,s,"django1.jpg","Wifi based RFID Attendance System","https://github.com/shubhamkumar27/WIFI_based_RFID_attendance-system_using_NodeMcu_and_Django")],q),C.dX),new T.a5(t,10,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,r,"Offline Serial based Attendance System","https://github.com/shubhamkumar27/Serial_based_RFID_Attendance_System")],q),C.dX)],q),C.bq,C.V),t,t,t,t,t,t,t,t,t)}}
+E:function(a){var t=null,s="Flutter",r="images/tkinter.png",q=u.p
+return M.aG(t,T.cq(H.b([new T.kf(C.au,t,t,L.bR("Projects",A.aN(t,t,C.j,t,t,t,t,t,t,t,t,30,t,C.q,t,t,!0,t,t,t,t,t,t)),t),new T.a5(t,20,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,"images/flutter.jpg","Covid 19 tracker","https://github.com/shubhamkumar27/Covid_19_flutter_app"),new T.a5(5,t,t,t),N.hd(0.35,0.03,0.02,"Django","images/django.jpg","Visitor Management System","https://github.com/shubhamkumar27/Django-Visitor-Management-System")],q),C.dX),new T.a5(t,10,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,r,"Face Recognition Based Attendance System","https://github.com/shubhamkumar27/Face_recognition_based_attendance_system"),new T.a5(5,t,t,t),N.hd(0.35,0.03,0.02,s,"images/django1.jpg","Wifi based RFID Attendance System","https://github.com/shubhamkumar27/WIFI_based_RFID_attendance-system_using_NodeMcu_and_Django")],q),C.dX),new T.a5(t,10,t,t),T.cz(H.b([N.hd(0.35,0.03,0.02,s,r,"Offline Serial based Attendance System","https://github.com/shubhamkumar27/Serial_based_RFID_Attendance_System")],q),C.dX)],q),C.bq,C.V),t,t,t,t,t,t,t,t,t)}}
 N.Dh.prototype={
-E:function(a){var t="Flutter",s=null,r="tkinter.png",q=u.p
-return M.aG(s,T.cq(H.b([T.cz(H.b([N.hd(0.25,0.02,0.015,t,"flutter.jpg","Covid 19 tracker","https://github.com/shubhamkumar27/Covid_19_flutter_app"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,"Django","django.jpg","Visitor Management System","https://github.com/shubhamkumar27/Django-Visitor-Management-System"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,t,r,"Face Recognition Based Attendance System","https://github.com/shubhamkumar27/Face_recognition_based_attendance_system")],q),C.dY),new T.a5(s,30,s,s),T.cz(H.b([N.hd(0.25,0.02,0.015,t,r,"Offline Serial based Attendance System","https://github.com/shubhamkumar27/Serial_based_RFID_Attendance_System"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,t,"django1.jpg","Wifi based RFID Attendance System","https://github.com/shubhamkumar27/WIFI_based_RFID_attendance-system_using_NodeMcu_and_Django")],q),C.dY)],q),C.bq,C.V),s,s,s,s,s,s,s,s,s)}}
+E:function(a){var t="Flutter",s=null,r="images/tkinter.png",q=u.p
+return M.aG(s,T.cq(H.b([T.cz(H.b([N.hd(0.25,0.02,0.015,t,"flutter.jpg","Covid 19 tracker","https://github.com/shubhamkumar27/Covid_19_flutter_app"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,"Django","images/django.jpg","Visitor Management System","https://github.com/shubhamkumar27/Django-Visitor-Management-System"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,t,r,"Face Recognition Based Attendance System","https://github.com/shubhamkumar27/Face_recognition_based_attendance_system")],q),C.dY),new T.a5(s,30,s,s),T.cz(H.b([N.hd(0.25,0.02,0.015,t,r,"Offline Serial based Attendance System","https://github.com/shubhamkumar27/Serial_based_RFID_Attendance_System"),new T.a5(5,s,s,s),N.hd(0.25,0.02,0.015,t,"images/django1.jpg","Wifi based RFID Attendance System","https://github.com/shubhamkumar27/WIFI_based_RFID_attendance-system_using_NodeMcu_and_Django")],q),C.dY)],q),C.bq,C.V),s,s,s,s,s,s,s,s,s)}}
 N.D7.prototype={
 E:function(a){var t,s,r,q,p,o,n,m=this,l=null,k=F.aa(a,!1).a,j=m.f,i=F.aa(a,!1).a,h=new P.ao(10,10)
 h=S.d8(F.n5(C.b3,1),new K.aI(h,h,h,h),l,l,l,l,C.D)
@@ -42608,7 +42608,7 @@ t($,"a73","ZC",function(){return new D.B1(P.A(u.N,H.ah("Y<aZ>(aZ)")))})
 t($,"a5w","YE",function(){return new B.ND()})
 t($,"a70","ZA",function(){return new O.Eb(P.bN(u.Ff))})
 t($,"a6W","U7",function(){var s=null,r=u.p
-return H.b([D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("codechef.png")),T.SX(s,5,s),L.bR("Codechef",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Rg(),s,s,s,s,s),D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("hackerrank.png")),T.SX(s,5,s),L.bR("HackerRank",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Rh(),s,s,s,s,s),D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("leetcode.png")),T.SX(s,5,s),L.bR("Leetcode",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Ri(),s,s,s,s,s)],r)})
+return H.b([D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("images/codechef.png")),T.SX(s,5,s),L.bR("Codechef",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Rg(),s,s,s,s,s),D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("images/hackerrank.png")),T.SX(s,5,s),L.bR("HackerRank",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Rh(),s,s,s,s,s),D.v1(s,T.cq(H.b([U.iO(s,50,L.Sb("images/leetcode.png")),T.SX(s,5,s),L.bR("Leetcode",s)],r),C.aa,C.V),C.ad,!1,s,s,s,s,s,s,s,s,s,s,new N.Ri(),s,s,s,s,s)],r)})
 t($,"a6e","U1",function(){return new P.J()})
 t($,"a1C","Z5",function(){return new F.IT($.U1())})})();(function nativeSupport(){!function(){var t=function(a){var n={}
 n[a]=1
