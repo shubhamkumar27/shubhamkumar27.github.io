@@ -47,7 +47,9 @@ ol, ul { list-style: none; padding: 0; }
 
 /* Page frame and top bar */
 .frame { margin: 0 var(--edge); border-left: 1px solid var(--line); border-right: 1px solid var(--line); }
-.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--s3); padding: var(--s1) var(--pad); border-bottom: 1px solid var(--line); }
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 var(--s3); padding: var(--s1) var(--pad); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 10; background: var(--bg); }
+/* The bar stays at the top, so a section title must stop below it. */
+section { scroll-margin-top: 4.5rem; }
 .name { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: var(--t-small); letter-spacing: -.01em; text-transform: uppercase; text-decoration: none; }
 nav { display: flex; flex-wrap: wrap; gap: 0 var(--s3); margin-left: -.25rem; }
 nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem; font-size: var(--t-small); font-weight: 500; text-decoration: none; }
