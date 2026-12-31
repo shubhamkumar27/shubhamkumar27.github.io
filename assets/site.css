@@ -55,7 +55,7 @@ nav a:hover { color: var(--accent); }
 
 /* Top part */
 .top { position: relative; isolation: isolate; overflow: hidden; padding: var(--s3) var(--pad) var(--s4); }
-#top-art { position: absolute; z-index: -1; right: -12vw; bottom: 10rem; width: 84vw; height: 62vw; }
+#top-art { position: absolute; z-index: -1; right: -2vw; bottom: 10rem; width: 64vw; height: 62vw; }
 h1 { font: 380 var(--t-h1)/.9 var(--serif); letter-spacing: var(--track); margin-top: var(--s3); }
 h1 span { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
 h1 span + span { padding-left: 12%; }
@@ -156,9 +156,9 @@ footer a:hover { color: var(--accent); }
   .photo:nth-child(3n) { grid-column: span 6; aspect-ratio: 21 / 8; }
 }
 @media (min-width: 860px) {
-  #top-art { right: -1vw; bottom: auto; top: 1vw; width: 54vw; height: 46vw; }
-  .top.home { padding-top: var(--s4); min-height: calc(100vh - 62px); display: flex; flex-direction: column; }
-  .under { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--s5); margin-top: auto; padding-top: var(--s4); }
+  #top-art { right: 0; bottom: auto; top: 0; width: 55%; height: calc(100% - 5.5rem); }
+  .top.home { padding-top: var(--s3); }
+  .under { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--s4); margin-top: var(--s4); }
   .shot { width: clamp(9rem, 12vw, 12rem); order: -1; }
 }
 

@@ -46,7 +46,7 @@
         var x = v[0] * Math.cos(a) - v[2] * Math.sin(a), z = v[0] * Math.sin(a) + v[2] * Math.cos(a);
         return [x, v[1] * Math.cos(t) - z * Math.sin(t), v[1] * Math.sin(t) + z * Math.cos(t)];
       }
-      function px(v) { var r = turn(v), k = 6 / (6 - r[2]); return [W / 2 + r[0] * R * k, H / 2 + R * .2 - r[1] * R * k]; }
+      function px(v) { var r = turn(v), k = 6 / (6 - r[2]); return [W / 2 + r[0] * R * k, H / 2 + R * .12 - r[1] * R * k]; }
       function path(pts, close) {
         ctx.beginPath();
         for (var i = 0; i < pts.length; i++) { var q = px(pts[i]); if (i) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); }
@@ -146,7 +146,7 @@
       }
       function size() {
         var rect = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = rect.width; H = rect.height; R = Math.min(W, H) * .3; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        W = rect.width; H = rect.height; R = Math.min(W * .27, H * .44); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       function render(time) {
         var i, n = 5;
