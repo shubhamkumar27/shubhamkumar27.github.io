@@ -303,9 +303,59 @@
       gsap.to(art.state, { open: 1, duration: 1.6, ease: 'power3.out', delay: .3 });
       gsap.to(art.state, { scroll: 1, ease: 'none', scrollTrigger: { trigger: '.top', start: 'top top', end: 'bottom top', scrub: true } });
     }
-    gsap.utils.toArray('main h2, .role, .summary, .skills, .timeline li, .rows > li, .text, .links, .pages article, .photo').forEach(function (el) {
+    gsap.utils.toArray('main h2, .role, .summary, .skills, .timeline li, .rows > li, .text, .links, .pages article').forEach(function (el) {
       gsap.from(el, { opacity: 0, y: 22, duration: .6, ease: 'power2.out', scrollTrigger: { trigger: el, start: 'top 92%', once: true } });
     });
+    var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    // 6. Photo prints: they start as one pile and fly to their places while the visitor scrolls.
+    var wall = document.querySelector('.photos'), prints = gsap.utils.toArray('.print');
+    if (wall && prints.length) {
+      var rest = [[0, -2.5], [24, 2], [0, 1.5], [24, -2]], spin = [-38, 26, -17, 44];
+      prints.forEach(function (el, i) {
+        gsap.fromTo(el, {
+          // Layout positions: a transform does not change them.
+          x: function () { return wall.offsetWidth / 2 - (el.offsetLeft - wall.offsetLeft) - el.offsetWidth / 2; },
+          y: function () { return wall.offsetHeight / 2 - (el.offsetTop - wall.offsetTop) - el.offsetHeight / 2 + 90; },
+          rotation: spin[i % 4], scale: .62, opacity: 0
+        }, {
+          x: 0, y: rest[i % 4][0], rotation: rest[i % 4][1], scale: 1, opacity: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: wall, start: 'top 95%', end: 'top ' + (38 - i * 5) + '%', scrub: .6, invalidateOnRefresh: true }
+        });
+      });
+      // A fast scroll bends the prints a little.
+      var cards = gsap.utils.toArray('.print-in'), bend = cards.map(function (el) { return gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }); });
+      ScrollTrigger.create({ trigger: wall, start: 'top bottom', end: 'bottom top', onUpdate: function (self) {
+        var v = Math.max(-5, Math.min(5, self.getVelocity() / -350));
+        bend.forEach(function (to, i) { to(v * (i % 2 ? -1 : 1)); });
+      } });
+      // The print under the pointer comes up and turns to the pointer.
+      if (hover) cards.forEach(function (el) {
+        gsap.set(el, { transformPerspective: 700 });
+        el.addEventListener('pointermove', function (e) {
+          var r = el.getBoundingClientRect();
+          gsap.to(el, { rotationY: ((e.clientX - r.left) / r.width - .5) * 24, rotationX: ((e.clientY - r.top) / r.height - .5) * -20, scale: 1.08, duration: .35, ease: 'power2.out' });
+        });
+        el.addEventListener('pointerleave', function () { gsap.to(el, { rotationY: 0, rotationX: 0, scale: 1, duration: .7, ease: 'elastic.out(1, .55)' }); });
+      });
+    }
+
+    // 7. Portrait: it opens like a shutter, then it turns to the pointer. The green frame moves the other way.
+    var portrait = document.querySelector('.portrait'), rim = document.querySelector('.shot-frame');
+    if (portrait && rim) {
+      gsap.from(portrait, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1, ease: 'power4.out', delay: .55 });
+      gsap.from(rim, { x: 0, y: 0, opacity: 0, duration: .8, ease: 'back.out(2.5)', delay: 1.2 });
+      if (hover) {
+        gsap.set(portrait, { transformPerspective: 600 });
+        var ry = gsap.quickTo(portrait, 'rotationY', { duration: .6, ease: 'power3.out' }), rx = gsap.quickTo(portrait, 'rotationX', { duration: .6, ease: 'power3.out' });
+        var fx = gsap.quickTo(rim, 'x', { duration: .9, ease: 'power3.out' }), fy = gsap.quickTo(rim, 'y', { duration: .9, ease: 'power3.out' });
+        window.addEventListener('pointermove', function (e) {
+          var px = e.clientX / window.innerWidth - .5, py = e.clientY / window.innerHeight - .5;
+          ry(px * 22); rx(py * -16); fx(8 - px * 22); fy(8 - py * 22);
+        });
+      }
+    }
+
     var line = document.querySelector('.timeline');
     if (line) {
       gsap.fromTo(line, { '--progress': 0 }, { '--progress': 1, ease: 'none',

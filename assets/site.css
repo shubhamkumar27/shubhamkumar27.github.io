@@ -73,7 +73,9 @@ h1.long { font-size: var(--t-h1-long); line-height: .95; max-width: 14ch; }
 .button.main { background: var(--ink); color: var(--bg); }
 .button:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 .shot { width: min(46%, 11rem); }
-.portrait { aspect-ratio: 4 / 5; background: var(--box); }
+.shot { position: relative; }
+.portrait { position: relative; aspect-ratio: 4 / 5; background: var(--box) center / cover; }
+.shot-frame { position: absolute; inset: 0; border: 1px solid var(--accent); transform: translate(.5rem, .5rem); }
 .facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin: var(--s4) calc(var(--pad) * -1) calc(var(--s4) * -1); background: var(--bg); }
 .facts div { padding: var(--s2) var(--pad); border-bottom: 1px solid var(--line); }
 .facts div:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -132,8 +134,17 @@ h3 { font: 500 var(--t-h3)/1.25 var(--serif); letter-spacing: -.01em; }
 .figures a:hover { color: var(--accent); }
 .split .summary + .summary { margin-top: var(--s2); }
 .as-of { margin-top: var(--s3); }
-.photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s1); margin-top: var(--s4); }
-.photo { aspect-ratio: 4 / 5; background: var(--box); }
+/* Photos lie on the page as prints. The script throws them from one pile. */
+.photos { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s3) var(--s2); margin-top: var(--s5); padding-bottom: var(--s3); }
+.print { position: relative; }
+.print:nth-child(4n + 1) { transform: rotate(-2.5deg); }
+.print:nth-child(4n + 2) { transform: translateY(1.5rem) rotate(2deg); }
+.print:nth-child(4n + 3) { transform: rotate(1.5deg); }
+.print:nth-child(4n + 4) { transform: translateY(1.5rem) rotate(-2deg); }
+.print:hover { z-index: 2; }
+.print-in { padding: .5rem .5rem .6rem; background: #fffefb; border: 1px solid var(--line); box-shadow: 0 1px 2px rgba(21, 20, 18, .06), 0 12px 28px -14px rgba(21, 20, 18, .35); will-change: transform; }
+.photo { aspect-ratio: 4 / 5; background: var(--box) center / cover; }
+.print figcaption { margin-top: .5rem; }
 
 footer { display: flex; flex-wrap: wrap; gap: 0 var(--s4); padding: var(--s3) var(--pad) var(--s5); border-top: 1px solid var(--line); }
 footer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 500; text-underline-offset: 5px; text-decoration-color: var(--accent); }
@@ -156,7 +167,7 @@ footer a:hover { color: var(--accent); }
   .pages { display: grid; grid-template-columns: 1fr 1fr; }
   .pages article { border-bottom: 0; }
   .pages article:first-child { border-right: 1px solid var(--line); }
-  .photos { grid-template-columns: repeat(4, 1fr); gap: var(--s2); }
+  .photos { grid-template-columns: repeat(4, 1fr); gap: var(--s3); }
 }
 @media (min-width: 860px) {
   #top-art { position: absolute; z-index: -1; right: 0; top: 0; width: 55%; height: calc(100% - 5.5rem); max-height: none; margin: 0; }
