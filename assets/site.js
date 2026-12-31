@@ -29,7 +29,7 @@
   }
   if (clock) { tick(); setInterval(tick, 30000); }
 
-  // 3. Top drawing: the way of a payment. A card and a phone with a QR code pay at a terminal,
+  // 3. Top drawing. Home page: the way of a payment. A card and a phone with a QR code pay at a terminal,
   //    and the money goes to a bank. Small squares are the payments.
   //    Own code on a 2D canvas. There is no 3D library.
   var art = null;
@@ -121,18 +121,71 @@
         face([[x0 - .02, r, z0 - .02], [x1 + .02, r, z0 - .02], [mid, apex, z0 - .02]], [0, 0, -1]);
         face([[x0 - .02, r, z1 + .02], [x1 + .02, r, z1 + .02], [mid, apex, z1 + .02]], [0, 0, 1]);
       }
-      var things = [
-        { at: [-.56, 0, -.55], draw: card, name: '// CARD', tag: [-.92, .3, -.32] },
-        { at: [-.65, 0, .5], draw: phone, name: '// UPI QR', tag: [-.86, .26, .9] },
-        { at: [.11, 0, .13], draw: terminal, name: '// TERMINAL', tag: [.3, 0, .4], below: true },
-        { at: [.72, 0, -.67], draw: bank, name: '// BANK', tag: [.4, 0, -.4] }
+      // Creator page: a globe with the flights between the cities of his path.
+      // Only cities that are certain are here. Add the visited countries when he gives the list.
+      var cities = [
+        { name: '// BERLIN', at: [52.5, 13.4] }, { name: '// LONDON', at: [51.5, -.1], left: true },
+        { name: '// DELHI', at: [28.6, 77.2] }, { name: '// BENGALURU', at: [13, 77.6] }
       ];
-      // Routes on the ground, as lists of [x, z]
-      var routes = [
-        [[-.65, .5], [.11, .5], [.11, .4]],
-        [[-.56, -.55], [-.56, .02], [-.08, .02]],
-        [[.3, .13], [.72, .13], [.72, -.4]]
-      ];
+      var flights = [[2, 3], [3, 0], [0, 1], [0, 2]];
+      function unit(lat, lon) { var a = lat * D, o = lon * D; return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)]; }
+      // A point of the unit globe to the screen. The third value is the depth: above 0 is the front side.
+      function gp(v, rot, G) {
+        var o = rot * D, t = 30 * D, x = v[0] * Math.cos(o) - v[2] * Math.sin(o), z = v[0] * Math.sin(o) + v[2] * Math.cos(o);
+        return [W / 2 + x * G, H / 2 - (v[1] * Math.cos(t) - z * Math.sin(t)) * G, v[1] * Math.sin(t) + z * Math.cos(t)];
+      }
+      function strip(pts, color, width, front, back) {
+        [1, 0].forEach(function (side) {
+          ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha = side ? front : back;
+          for (var i = 1; i < pts.length; i++) if ((pts[i][2] + pts[i - 1][2] > 0) == side) { ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); }
+          ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      }
+      function arc(a, b, f) {
+        var u = unit(a[0], a[1]), v = unit(b[0], b[1]), w = Math.acos(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]);
+        var p = Math.sin((1 - f) * w) / Math.sin(w), q = Math.sin(f * w) / Math.sin(w), r = 1 + .16 * Math.sin(Math.PI * f) * Math.min(1, w * 1.2);
+        return [(u[0] * p + v[0] * q) * r, (u[1] * p + v[1] * q) * r, (u[2] * p + v[2] * q) * r];
+      }
+      function renderGlobe(time) {
+        var G = Math.min(W * .4, H * .42), rot = 46 + (still ? 0 : Math.sin(time / 9000) * 10) + state.mx * 14 + state.scroll * 40, i, k, pts;
+        ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
+        for (k = -150; k <= 180; k += 30) { pts = []; for (i = -90; i <= 90; i += 5) pts.push(gp(unit(i, k), rot, G)); strip(pts, accent, 1, .45, .12); }
+        for (k = -60; k <= 60; k += 30) { pts = []; for (i = 0; i <= 360; i += 5) pts.push(gp(unit(k, i), rot, G)); strip(pts, accent, 1, .45, .12); }
+        ctx.beginPath(); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .8; ctx.arc(W / 2, H / 2, G, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+        flights.forEach(function (fl, n) {
+          var a = cities[fl[0]].at, b = cities[fl[1]].at, end = Math.round(40 * state.open), f;
+          pts = []; for (i = 0; i <= end; i++) pts.push(gp(arc(a, b, i / 40), rot, G));
+          strip(pts, ink, 1.5, 1, .2);
+          f = ((still ? .55 : time / 5200) + n * .23) % 1;
+          if (f <= state.open) { var p = gp(arc(a, b, f), rot, G); ctx.globalAlpha = p[2] > 0 ? 1 : .25; ctx.fillStyle = accent; ctx.fillRect(p[0] - 4, p[1] - 4, 8, 8); ctx.globalAlpha = 1; }
+        });
+        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
+        cities.forEach(function (c) {
+          var p = gp(unit(c.at[0], c.at[1]), rot, G);
+          if (p[2] <= 0) return;
+          ctx.beginPath(); ctx.fillStyle = paper; ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+          if (W > 420) { ctx.fillStyle = ink; ctx.textAlign = c.left ? 'right' : 'left'; ctx.fillText(c.name, p[0] + (c.left ? -10 : 10), p[1] - 8); }
+        });
+      }
+      var scenes = {
+        pay: {
+          things: [
+            { at: [-.56, 0, -.55], draw: card, name: '// CARD', tag: [-.92, .3, -.32] },
+            { at: [-.65, 0, .5], draw: phone, name: '// UPI QR', tag: [-.86, .26, .9] },
+            { at: [.11, 0, .13], draw: terminal, name: '// TERMINAL', tag: [.3, 0, .4], below: true },
+            { at: [.72, 0, -.67], draw: bank, name: '// BANK', tag: [.4, 0, -.4] }
+          ],
+          routes: [
+            [[-.65, .5], [.11, .5], [.11, .4]],
+            [[-.56, -.55], [-.56, .02], [-.08, .02]],
+            [[.3, .13], [.72, .13], [.72, -.4]]
+          ],
+          shadows: [[-.92, -.2, -.78, -.32], [-.86, -.44, .12, .9]]
+        },
+        creator: { globe: true, things: [], routes: [], shadows: [] }
+      };
+      var scene = scenes[cv.getAttribute('data-scene')] || scenes.pay, things = scene.things, routes = scene.routes;
       var sums = routes.map(function (r) {
         var out = [0];
         for (var i = 1; i < r.length; i++) out.push(out[i - 1] + Math.abs(r[i][0] - r[i - 1][0]) + Math.abs(r[i][1] - r[i - 1][1]));
@@ -149,6 +202,7 @@
         W = rect.width; H = rect.height; R = Math.min(W * .27, H * .44); cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       function render(time) {
+        if (scene.globe) return renderGlobe(time);
         var i, n = 5;
         yaw = state.yaw + (still ? 0 : Math.sin(time / 8000) * 4) + state.mx * 8 + state.scroll * 22;
         ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
@@ -158,7 +212,7 @@
         ctx.globalAlpha = .8;
         line([[-1.15, 0, -1.15], [1.15, 0, -1.15], [1.15, 0, 1.15], [-1.15, 0, 1.15], [-1.15, 0, -1.15]]);
         ctx.globalAlpha = 1;
-        shadow(-.92, -.2, -.78, -.32); shadow(-.86, -.44, .12, .9);
+        scene.shadows.forEach(function (s) { shadow(s[0], s[1], s[2], s[3]); });
         // Routes and payments
         routes.forEach(function (r) { line(r.map(function (p) { return [p[0], .001, p[1]]; }), ink, 1.5); });
         ctx.fillStyle = accent;
