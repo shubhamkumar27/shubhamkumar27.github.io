@@ -13,7 +13,7 @@ PROTECTED = {
     "askshubham/privacy.html": "f69b817c494792195975875239195f33ee7df5413b1d22955ff7da4188fb2828",
 }
 FLUTTER_LEFTOVERS = ["main.dart.js", "main.dart.js.map", "manifest.json", "icons",
-                     "assets/assets", "assets/fonts", "assets/packages",
+                     "assets/assets", "assets/fonts/MaterialIcons-Regular.ttf", "assets/packages",
                      "assets/AssetManifest.json", "assets/FontManifest.json"]
 ALLOWED_HOSTS = {"topmate.io", "www.linkedin.com", "www.instagram.com", "www.youtube.com"}
 TEXT_FILES = [p for p in ROOT.rglob("*")

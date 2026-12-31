@@ -1,33 +1,99 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Portfolio">
-
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="shubham">
-  <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="shortcut icon" type="image/png" href="favicon.png"/>
-
-  <title>shubham</title>
-  <link rel="manifest" href="manifest.json">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shubham Kumar: Senior Backend Engineer in Berlin</title>
+  <meta name="description" content="Senior backend engineer in Berlin. I build payment systems. Career, 1:1 calls and my engineering videos.">
+  <meta property="og:title" content="Shubham Kumar: Senior Backend Engineer in Berlin">
+  <meta property="og:description" content="I build payment systems. Career, 1:1 calls and my engineering videos.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://shubhamkumar27.github.io/">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/fraunces-latin-opsz-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/assets/site.css">
 </head>
 <body>
-  <!-- This script installs service_worker.js to provide PWA functionality to
-       application. For more information, see:
-       https://developers.google.com/web/fundamentals/primers/service-workers -->
-  <script>
-    if ('serviceWorker' in navigator) {
-      window.addEventListener('load', function () {
-        navigator.serviceWorker.register('flutter_service_worker.js');
-      });
-    }
-  </script>
-  <script src="main.dart.js" type="application/javascript"></script>
+  <a class="skip" href="#job">Skip to content</a>
+  <div class="frame">
+  <header>
+    <div class="bar">
+      <a class="name" href="/">Shubham Kumar</a>
+      <nav aria-label="Main">
+        <a href="#job">Job</a> <a href="#path">Path</a> <a href="#talk">Talk to me</a> <a href="/creator/">Creator</a>
+      </nav>
+    </div>
+    <div class="top home" id="top">
+      <canvas id="top-art" aria-hidden="true"></canvas>
+      <p class="label sq"><span id="clock">Berlin</span></p>
+      <h1><span><i>Shubham</i></span> <span><i>Kumar</i></span></h1>
+      <div class="under">
+        <div>
+          <p class="lead">Senior Backend Engineer in Berlin. I build payment systems.</p>
+          <p class="actions">
+            <a class="button main" href="TODO(G1)">Book a 1:1</a>
+            <a class="button" href="https://www.linkedin.com/in/shubhamkr27">LinkedIn</a>
+          </p>
+        </div>
+        <div class="shot"><div class="portrait" role="img" aria-label="Portrait of Shubham Kumar"></div></div>
+      </div>
+      <dl class="facts">
+        <div><dt class="label">// Now</dt><dd>Payrails, Berlin</dd></div>
+        <div><dt class="label">// Before</dt><dd>Fi Money and Grab, Bengaluru</dd></div>
+        <div><dt class="label">// Field</dt><dd>Payment systems</dd></div>
+        <div><dt class="label">// From</dt><dd>Delhi</dd></div>
+      </dl>
+    </div>
+  </header>
+
+  <main>
+    <section id="job">
+      <div class="head">
+        <div><p class="label">// Since November 2023</p><h2>My job now</h2></div>
+        <p class="role"><b>Senior Software Engineer, Backend,</b> at Payrails in Berlin.</p>
+      </div>
+      <p class="summary">I design and build backend systems for payments. I lead core backend work: systems that prevent disputes, reconciliation dashboards and a platform for many merchants.</p>
+      <p class="summary">I also put LLM agents into the daily work of the team. Before this job I built real-time UPI payments, recurring mandates and workflow systems. I mentor engineers, I help with hiring, and I lead incident response.</p>
+      <ul class="skills label"><li>Go</li><li>Python</li><li>SQL</li><li>Temporal</li><li>Kafka</li><li>PostgreSQL</li><li>Kubernetes</li><li>AWS</li><li>LLM agents</li></ul>
+    </section>
+
+    <section id="path">
+      <p class="label">// Delhi, Bengaluru, Berlin</p>
+      <h2>My path</h2>
+      <ol class="timeline">
+        <li><p class="label">// Study</p><span class="when">2017</span><h3>MAIT, Delhi</h3><p>B.Tech in Electronics and Communication Engineering. 2017 to 2021.</p></li>
+        <li><p class="label">// First job</p><span class="when">2021</span><h3>Grab, Bengaluru</h3><p>Software Engineer, SRE. Monitoring with Telegraf, InfluxDB and Grafana. 2021 to 2022.</p></li>
+        <li><p class="label">// Payments</p><span class="when">2022</span><h3>Fi Money, Bengaluru</h3><p>Software Engineer 2, Backend. I designed and led UPI Lite. I worked on UPI mandates, UPI numbers and a workflow system on Temporal. 2022 to 2023.</p></li>
+        <li><p class="label">// Now</p><span class="when">2023</span><h3>Payrails, Berlin</h3><p>TODO(G6)</p></li>
+      </ol>
+    </section>
+
+    <section id="talk">
+      <p class="label">// 1:1 calls on Topmate</p>
+      <h2>Talk to me</h2>
+      <!-- 2 to 4 offers from G1. Not three equal cards: one large first offer, then rows. -->
+      <ul class="rows offers">
+        <li><a href="TODO(G1)"><span class="label">// 01</span><h3>TODO(G1)</h3><p>TODO(G1)</p></a></li>
+      </ul>
+    </section>
+
+    <section id="teach">
+      <p class="label">// After work</p>
+      <h2>I also teach</h2>
+      <p class="text">I explain backend interview questions and system design in short videos, in Hinglish.</p>
+      <p class="links"><a class="button" href="https://www.instagram.com/askshubham.ai/">@askshubham.ai on Instagram</a> <a class="button" href="https://www.youtube.com/@askshubham_ai">YouTube Shorts</a> <a class="button" href="/creator/">Travel and creator work</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <a href="https://www.linkedin.com/in/shubhamkr27">LinkedIn</a>
+    <a href="mailto:TODO(G2)">Email</a>
+    <a href="https://www.instagram.com/askshubham.ai/">Instagram</a>
+  </footer>
+  </div>
+  <script src="/assets/vendor/lenis.min.js" defer></script>
+  <script src="/assets/vendor/gsap.min.js" defer></script>
+  <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="/assets/site.js" defer></script>
 </body>
 </html>
