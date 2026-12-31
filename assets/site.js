@@ -308,27 +308,44 @@
     });
     var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-    // 6. Photo prints: they start as one pile and fly to their places while the visitor scrolls.
-    var wall = document.querySelector('.photos'), prints = gsap.utils.toArray('.print');
-    if (wall && prints.length) {
-      var rest = [[0, -2.5], [24, 2], [0, 1.5], [24, -2]], spin = [-38, 26, -17, 44];
-      prints.forEach(function (el, i) {
-        gsap.fromTo(el, {
-          // Layout positions: a transform does not change them.
-          x: function () { return wall.offsetWidth / 2 - (el.offsetLeft - wall.offsetLeft) - el.offsetWidth / 2; },
-          y: function () { return wall.offsetHeight / 2 - (el.offsetTop - wall.offsetTop) - el.offsetHeight / 2 + 90; },
-          rotation: spin[i % 4], scale: .62, opacity: 0
-        }, {
-          x: 0, y: rest[i % 4][0], rotation: rest[i % 4][1], scale: 1, opacity: 1, ease: 'power2.out',
-          scrollTrigger: { trigger: wall, start: 'top 95%', end: 'top ' + (38 - i * 5) + '%', scrub: .6, invalidateOnRefresh: true }
+    // 6. Photo stage. Each row moves sideways without a stop. A scroll pushes the rows, and the cutout moves less than the rows.
+    var stage = document.querySelector('.stage');
+    if (stage) {
+      var loops = gsap.utils.toArray('[data-loop]').map(function (el) {
+        var track = el.firstElementChild, set = Array.prototype.slice.call(track.children);
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 0, width = track.scrollWidth + gap, n = 0;
+        // Copies fill the row, so the loop has no visible end.
+        while (track.scrollWidth < window.innerWidth * 1.3 + width && n++ < 8) set.forEach(function (item) {
+          var copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy);
+        });
+        return { track: track, width: width, dir: +el.getAttribute('data-loop'), x: 0, hold: 1 };
+      });
+      var lastY = window.scrollY, lastT = performance.now(), onStage = false;
+      new IntersectionObserver(function (e) { onStage = e[0].isIntersecting; }).observe(stage);
+      gsap.ticker.add(function () {
+        var now = performance.now(), dt = Math.min(50, now - lastT), dy = window.scrollY - lastY;
+        lastT = now; lastY = window.scrollY;
+        if (!onStage) return;
+        loops.forEach(function (l, i) {
+          l.x += l.dir * (dt * (.05 + i * .012) * l.hold + dy * .55);
+          l.x = ((l.x % l.width) - l.width) % l.width; // stays between -width and 0
+          l.track.style.transform = 'translate3d(' + l.x + 'px,0,0)';
         });
       });
-      // A fast scroll bends the prints a little.
-      var cards = gsap.utils.toArray('.print-in'), bend = cards.map(function (el) { return gsap.quickTo(el, 'skewY', { duration: .5, ease: 'power3.out' }); });
-      ScrollTrigger.create({ trigger: wall, start: 'top bottom', end: 'bottom top', onUpdate: function (self) {
-        var v = Math.max(-5, Math.min(5, self.getVelocity() / -350));
-        bend.forEach(function (to, i) { to(v * (i % 2 ? -1 : 1)); });
-      } });
+      // A row slows down while the pointer is on it.
+      loops.forEach(function (l) {
+        l.track.addEventListener('pointerenter', function () { gsap.to(l, { hold: .12, duration: .4 }); });
+        l.track.addEventListener('pointerleave', function () { gsap.to(l, { hold: 1, duration: .8 }); });
+      });
+      var cut = document.querySelector('.cutout');
+      if (cut) {
+        gsap.fromTo(cut, { yPercent: 22 }, { yPercent: 0, ease: 'none', scrollTrigger: { trigger: stage, start: 'top bottom', end: 'center center', scrub: .5 } });
+        if (hover) {
+          var cx = gsap.quickTo(cut, 'x', { duration: .9, ease: 'power3.out' });
+          stage.addEventListener('pointermove', function (e) { cx((e.clientX / window.innerWidth - .5) * -46); });
+        }
+      }
+      var cards = gsap.utils.toArray('.print-in');
       // The print under the pointer comes up and turns to the pointer.
       if (hover) cards.forEach(function (el) {
         gsap.set(el, { transformPerspective: 700 });
