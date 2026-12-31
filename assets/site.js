@@ -146,7 +146,7 @@
       }
       function size() {
         var rect = cv.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
-        W = rect.width; H = rect.height; R = Math.min(W, H) * .26; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        W = rect.width; H = rect.height; R = Math.min(W, H) * .3; cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       function render(time) {
         var i, n = 5;

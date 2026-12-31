@@ -156,7 +156,7 @@ footer a:hover { color: var(--accent); }
   .photo:nth-child(3n) { grid-column: span 6; aspect-ratio: 21 / 8; }
 }
 @media (min-width: 860px) {
-  #top-art { right: -1vw; bottom: auto; top: 0; width: 62vw; height: 62vw; }
+  #top-art { right: -1vw; bottom: auto; top: 1vw; width: 54vw; height: 46vw; }
   .top.home { padding-top: var(--s4); min-height: calc(100vh - 62px); display: flex; flex-direction: column; }
   .under { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--s5); margin-top: auto; padding-top: var(--s4); }
   .shot { width: clamp(9rem, 12vw, 12rem); order: -1; }
