@@ -134,11 +134,6 @@ h3 { font: 500 var(--t-h3)/1.25 var(--serif); letter-spacing: -.01em; }
 .figures a:hover { color: var(--accent); }
 .split .summary + .summary { margin-top: var(--s2); }
 .as-of { margin-top: var(--s3); }
-.work .views { display: flex; align-items: baseline; gap: .6rem; }
-.work .views b { font: 380 var(--t-row)/1 var(--serif); letter-spacing: var(--track); font-variant-numeric: lining-nums; }
-.work li > a::after { content: none; }
-.work li > a:hover h3 { color: var(--accent); }
-
 /* Photo stage: rows of prints move sideways without a stop, and a cutout of him stands in front. */
 .stage { position: relative; overflow: hidden; margin: var(--s4) calc(var(--pad) * -1) calc(var(--s6) * -1); padding: var(--s5) 0; border-top: 1px solid var(--line); background: var(--tint); }
 .reels { display: flex; flex-direction: column; gap: var(--s3); transform: rotate(-4deg) scale(1.1); }
@@ -175,7 +170,6 @@ footer a:hover { color: var(--accent); }
   .timeline li { border-right: 1px solid var(--line); border-bottom: 0; min-height: 19rem; }
   .timeline li:last-child { border-right: 0; }
   .rows > li > a, .rows > li.plain { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; }
-  .rows.work > li > a { grid-template-columns: 8rem minmax(0, 1fr) auto; }
   .offers li:first-child a { grid-template-columns: 5rem minmax(0, 1fr); }
   .offers li:first-child p { grid-column: 2; }
   .pages { display: grid; grid-template-columns: 1fr 1fr; }
