@@ -121,52 +121,133 @@
         face([[x0 - .02, r, z0 - .02], [x1 + .02, r, z0 - .02], [mid, apex, z0 - .02]], [0, 0, -1]);
         face([[x0 - .02, r, z1 + .02], [x1 + .02, r, z1 + .02], [mid, apex, z1 + .02]], [0, 0, 1]);
       }
-      // Creator page: a globe with the flights between the cities of his path.
-      // Only cities that are certain are here. Add the visited countries when he gives the list.
-      var cities = [
-        { name: '// BERLIN', at: [52.5, 13.4] }, { name: '// LONDON', at: [51.5, -.1], left: true },
-        { name: '// DELHI', at: [28.6, 77.2] }, { name: '// BENGALURU', at: [13, 77.6] }
+      // Creator page: a world map on a globe. One plane flies from country to country, in the order of his first visits,
+      // and the view follows it. The map comes from assets/data/world.json (Natural Earth, public domain).
+      var stops = [
+        ['India', 28.6, 77.2], ['Germany', 52.5, 13.4], ['Belgium', 50.85, 4.35], ['Poland', 52.2, 21], ['Austria', 48.2, 16.4],
+        ['France', 48.85, 2.35], ['Slovenia', 46.05, 14.5], ['Denmark', 55.7, 12.6], ['Sweden', 59.3, 18.1], ['Hungary', 47.5, 19.05],
+        ['Czechia', 50.1, 14.4], ['Netherlands', 52.4, 4.9], ['Greece', 38, 23.7], ['Spain', 40.4, -3.7], ['Croatia', 45.8, 16],
+        ['Slovakia', 48.15, 17.1], ['Switzerland', 46.95, 7.45], ['Italy', 41.9, 12.5], ['Vatican City', 41.9, 12.4], ['Bulgaria', 42.7, 23.3],
+        ['United Kingdom', 51.5, -.1]
       ];
-      var flights = [[2, 3], [3, 0], [0, 1], [0, 2]];
       function unit(lat, lon) { var a = lat * D, o = lon * D; return [Math.cos(a) * Math.sin(o), Math.sin(a), Math.cos(a) * Math.cos(o)]; }
-      // A point of the unit globe to the screen. The third value is the depth: above 0 is the front side.
-      function gp(v, rot, G) {
-        var o = rot * D, t = 30 * D, x = v[0] * Math.cos(o) - v[2] * Math.sin(o), z = v[0] * Math.sin(o) + v[2] * Math.cos(o);
+      function angle(u, v) { return Math.acos(Math.max(-1, Math.min(1, u[0] * v[0] + u[1] * v[1] + u[2] * v[2]))); }
+      stops = stops.map(function (s) { return { name: s[0], v: unit(s[1], s[2]) }; });
+      var legs = stops.map(function (s, i) {
+        var to = stops[(i + 1) % stops.length], w = angle(s.v, to.v);
+        return { from: i, to: (i + 1) % stops.length, w: w, time: 1700 + w * 5200 };
+      });
+      var PAUSE = 650, lap = legs.reduce(function (sum, l) { return sum + l.time + PAUSE; }, 0);
+      var cam = { lat: 49, lon: 12, zoom: 1.55 }, G = 1, last = 0, world = null;
+      // A point of the unit globe to the screen. The third value is the depth: above 0 is the side that faces the viewer.
+      function gp(v) {
+        var o = cam.lon * D, t = cam.lat * D, x = v[0] * Math.cos(o) - v[2] * Math.sin(o), z = v[0] * Math.sin(o) + v[2] * Math.cos(o);
         return [W / 2 + x * G, H / 2 - (v[1] * Math.cos(t) - z * Math.sin(t)) * G, v[1] * Math.sin(t) + z * Math.cos(t)];
       }
-      function strip(pts, color, width, front, back) {
-        [1, 0].forEach(function (side) {
-          ctx.beginPath(); ctx.strokeStyle = color; ctx.lineWidth = width; ctx.globalAlpha = side ? front : back;
-          for (var i = 1; i < pts.length; i++) if ((pts[i][2] + pts[i - 1][2] > 0) == side) { ctx.moveTo(pts[i - 1][0], pts[i - 1][1]); ctx.lineTo(pts[i][0], pts[i][1]); }
-          ctx.stroke();
-        });
-        ctx.globalAlpha = 1;
+      // Draws only the part of a line that is on the side that faces the viewer.
+      function front(vs) {
+        var prev = null, p, i;
+        for (i = 0; i < vs.length; i++) {
+          p = gp(vs[i]);
+          if (p[2] > .02 && prev) { ctx.moveTo(prev[0], prev[1]); ctx.lineTo(p[0], p[1]); }
+          prev = p[2] > .02 ? p : null;
+        }
       }
-      function arc(a, b, f) {
-        var u = unit(a[0], a[1]), v = unit(b[0], b[1]), w = Math.acos(u[0] * v[0] + u[1] * v[1] + u[2] * v[2]);
-        var p = Math.sin((1 - f) * w) / Math.sin(w), q = Math.sin(f * w) / Math.sin(w), r = 1 + .16 * Math.sin(Math.PI * f) * Math.min(1, w * 1.2);
+      function arc(u, v, f) {
+        var w = angle(u, v);
+        if (w < .002) return u;
+        var p = Math.sin((1 - f) * w) / Math.sin(w), q = Math.sin(f * w) / Math.sin(w), r = 1 + .1 * Math.sin(Math.PI * f) * Math.min(1, w);
         return [(u[0] * p + v[0] * q) * r, (u[1] * p + v[1] * q) * r, (u[2] * p + v[2] * q) * r];
       }
+      function vectors(flat) { var out = [], i; for (i = 0; i < flat.length; i += 2) out.push(unit(flat[i + 1], flat[i])); return out; }
+      if (window.fetch && cv.getAttribute('data-scene') === 'creator') {
+        fetch('/assets/data/world.json').then(function (r) { return r.json(); }).then(function (data) {
+          var visited = {};
+          Object.keys(data.visited).forEach(function (name) { visited[name] = data.visited[name].map(vectors); });
+          world = { lines: data.lines.map(vectors), visited: visited };
+          if (still) render(0);
+        }).catch(function () { /* the globe stays without the map */ });
+      }
+      var grid = [];
+      (function () {
+        var k, i, pts;
+        for (k = -180; k < 180; k += 10) { pts = []; for (i = -80; i <= 80; i += 4) pts.push(unit(i, k)); grid.push(pts); }
+        for (k = -80; k <= 80; k += 10) { pts = []; for (i = 0; i <= 360; i += 4) pts.push(unit(k, i)); grid.push(pts); }
+      })();
       function renderGlobe(time) {
-        var G = Math.min(W * .4, H * .42), rot = 46 + (still ? 0 : Math.sin(time / 9000) * 10) + state.mx * 14 + state.scroll * 40, i, k, pts;
-        ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
-        for (k = -150; k <= 180; k += 30) { pts = []; for (i = -90; i <= 90; i += 5) pts.push(gp(unit(i, k), rot, G)); strip(pts, accent, 1, .45, .12); }
-        for (k = -60; k <= 60; k += 30) { pts = []; for (i = 0; i <= 360; i += 5) pts.push(gp(unit(k, i), rot, G)); strip(pts, accent, 1, .45, .12); }
-        ctx.beginPath(); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .8; ctx.arc(W / 2, H / 2, G, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
-        flights.forEach(function (fl, n) {
-          var a = cities[fl[0]].at, b = cities[fl[1]].at, end = Math.round(40 * state.open), f;
-          pts = []; for (i = 0; i <= end; i++) pts.push(gp(arc(a, b, i / 40), rot, G));
-          strip(pts, ink, 1.5, 1, .2);
-          f = ((still ? .55 : time / 5200) + n * .23) % 1;
-          if (f <= state.open) { var p = gp(arc(a, b, f), rot, G); ctx.globalAlpha = p[2] > 0 ? 1 : .25; ctx.fillStyle = accent; ctx.fillRect(p[0] - 4, p[1] - 4, 8, 8); ctx.globalAlpha = 1; }
+        var t = time % lap, n = 0, f, leg, i, pos, done, far, dt = Math.min(100, time - last), ease;
+        last = time;
+        while (t > legs[n].time + PAUSE) { t -= legs[n].time + PAUSE; n++; }
+        leg = legs[n]; f = Math.min(1, t / leg.time); f = f * f * (3 - 2 * f);
+        if (still) { n = legs.length - 1; leg = legs[n]; f = 0; }
+        pos = arc(stops[leg.from].v, stops[leg.to].v, f);
+        far = leg.w > .4;
+        if (!still) {
+          var len = Math.sqrt(pos[0] * pos[0] + pos[1] * pos[1] + pos[2] * pos[2]);
+          ease = 1 - Math.exp(-dt / 700);
+          cam.lat += (Math.asin(pos[1] / len) / D - cam.lat) * ease;
+          cam.lon += (Math.atan2(pos[0], pos[2]) / D + state.mx * 5 - cam.lon) * ease;
+          cam.zoom += ((far ? .8 : 1.55) - cam.zoom) * (1 - Math.exp(-dt / 900));
+        }
+        G = Math.min(W, H) * cam.zoom * (.85 + .15 * state.open);
+        ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+        // The map shows in a round window.
+        var lens = Math.min(W, H) * .49;
+        ctx.save(); ctx.beginPath(); ctx.arc(W / 2, H / 2, lens, 0, Math.PI * 2); ctx.clip();
+        globeParts(time, n, leg, f, pos);
+        ctx.restore();
+        ctx.beginPath(); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .8; ctx.arc(W / 2, H / 2, lens, 0, Math.PI * 2); ctx.stroke(); ctx.globalAlpha = 1;
+      }
+      function globeParts(time, n, leg, f, pos) {
+        var i, done;
+        // Grid and the edge of the globe
+        ctx.beginPath(); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .13; grid.forEach(front); ctx.stroke();
+        ctx.beginPath(); ctx.globalAlpha = .6; ctx.arc(W / 2, H / 2, G, 0, Math.PI * 2); ctx.stroke();
+        done = function (index) { return still || index <= leg.from || (index === leg.to && f >= 1); };
+        if (world) {
+          // The countries of his list. A country gets a stronger colour when the plane was there in this round.
+          stops.forEach(function (s, index) {
+            (world.visited[s.name] || []).forEach(function (ring) {
+              var pts = ring.map(gp);
+              if (pts.some(function (q) { return q[2] <= .02; })) return;
+              ctx.beginPath(); pts.forEach(function (q, k) { if (k) ctx.lineTo(q[0], q[1]); else ctx.moveTo(q[0], q[1]); });
+              ctx.closePath(); ctx.fillStyle = accent; ctx.globalAlpha = done(index) ? .3 : .09; ctx.fill();
+            });
+          });
+          ctx.beginPath(); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .7; world.lines.forEach(front); ctx.stroke();
+        }
+        // The flights of this round, then the flight of this moment
+        ctx.beginPath(); ctx.strokeStyle = ink; ctx.lineWidth = 1; ctx.globalAlpha = .28;
+        legs.forEach(function (l, index) {
+          if (!still && index >= n) return;
+          var pts = []; for (i = 0; i <= 24; i++) pts.push(arc(stops[l.from].v, stops[l.to].v, i / 24)); front(pts);
         });
-        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle';
-        cities.forEach(function (c) {
-          var p = gp(unit(c.at[0], c.at[1]), rot, G);
-          if (p[2] <= 0) return;
-          ctx.beginPath(); ctx.fillStyle = paper; ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.arc(p[0], p[1], 3.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-          if (W > 420) { ctx.fillStyle = ink; ctx.textAlign = c.left ? 'right' : 'left'; ctx.fillText(c.name, p[0] + (c.left ? -10 : 10), p[1] - 8); }
+        ctx.stroke();
+        if (!still) {
+          var now = []; for (i = 0; i <= 32; i++) now.push(arc(stops[leg.from].v, stops[leg.to].v, f * i / 32));
+          ctx.beginPath(); ctx.lineWidth = 1.75; ctx.globalAlpha = 1; front(now); ctx.stroke();
+        }
+        // The stops
+        ctx.globalAlpha = 1;
+        stops.forEach(function (s, index) {
+          var q = gp(s.v);
+          if (q[2] <= .02) return;
+          ctx.beginPath(); ctx.arc(q[0], q[1], 3, 0, Math.PI * 2); ctx.fillStyle = done(index) ? ink : paper; ctx.fill();
+          ctx.strokeStyle = ink; ctx.lineWidth = 1.25; ctx.stroke();
         });
+        if (still) return;
+        // The plane: a small triangle that points along the flight
+        var a = gp(pos), b = gp(arc(stops[leg.from].v, stops[leg.to].v, Math.min(1, f + .02))), dir = Math.atan2(b[1] - a[1], b[0] - a[0]);
+        if (f >= 1) { b = gp(arc(stops[leg.from].v, stops[leg.to].v, .98)); dir = Math.atan2(a[1] - b[1], a[0] - b[0]); }
+        ctx.save(); ctx.translate(a[0], a[1]); ctx.rotate(dir);
+        ctx.beginPath(); ctx.moveTo(9, 0); ctx.lineTo(-6, 6); ctx.lineTo(-3, 0); ctx.lineTo(-6, -6); ctx.closePath(); ctx.fillStyle = accent; ctx.fill();
+        ctx.restore();
+        // The name of the country where the plane goes
+        var to = gp(stops[leg.to].v), text = '// ' + stops[leg.to].name.toUpperCase(), tw;
+        ctx.font = '500 11px ui-monospace, Menlo, monospace'; ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
+        tw = ctx.measureText(text).width;
+        ctx.fillStyle = paper; ctx.globalAlpha = .9; ctx.fillRect(to[0] + 9, to[1] - 21, tw + 10, 16);
+        ctx.fillStyle = ink; ctx.globalAlpha = 1; ctx.fillText(text, to[0] + 14, to[1] - 13);
       }
       var scenes = {
         pay: {

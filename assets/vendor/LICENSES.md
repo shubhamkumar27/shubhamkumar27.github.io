@@ -8,3 +8,8 @@
 | `../fonts/fraunces-latin-opsz-normal.woff2` | @fontsource-variable/fraunces | 6.0.3 | SIL Open Font License 1.1 (`../fonts/OFL.txt`) | npm `@fontsource-variable/fraunces`, `files/` |
 
 The files are copies from the npm packages. The only change: the source-map comment at the end of `lenis.min.js` is removed.
+
+## Map data: assets/data/world.json
+
+Country borders made from the npm package `world-atlas` 2.0.2 (`countries-110m.json`), rounded to 0.1 degree.
+The package has the ISC licence, Copyright 2013-2019 Michael Bostock. Its data is Natural Earth, which is in the public domain.
