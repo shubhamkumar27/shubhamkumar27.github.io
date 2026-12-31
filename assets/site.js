@@ -208,8 +208,6 @@
     var target = function (i) { return [-stops[i][2], -stops[i][1] * .7]; };
     var step = 0, t0 = null, from = target(0), rot = target(0), glow = 1;
     var nameEl = document.getElementById('stamp-name'), numEl = document.getElementById('stamp-n'), card = document.querySelector('.stamp');
-    // The photos are added on the Air only (tools/add_photos.sh). The script writes their country codes into data-photos.
-    var photoEl = document.querySelector('.stamp-photo'), photos = card ? (card.getAttribute('data-photos') || '').split(',') : [];
     function size() {
       var rect = gc.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = rect.width; H = rect.height; R = Math.min(W, H) * .48; gc.width = W * dpr; gc.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -217,7 +215,6 @@
     function label() {
       if (!nameEl) return;
       nameEl.textContent = stops[step][0]; numEl.textContent = (step < 9 ? '0' : '') + (step + 1);
-      if (photoEl) photoEl.style.backgroundImage = photos.indexOf(stops[step][3]) >= 0 ? 'url(/assets/img/country-' + stops[step][3] + '.jpg)' : '';
       if (card) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
     }
     function fill(shape, color, alpha) { ctx.beginPath(); path(shape); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1; }

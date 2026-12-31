@@ -168,11 +168,10 @@ footer a:hover { color: var(--accent); }
 /* Creator page: the globe, and a small card with the country that is lit. */
 .globe { position: relative; height: 78vw; max-height: 26rem; margin-top: var(--s3); }
 .globe #top-art { position: absolute; z-index: 0; left: 0; top: 0; right: auto; width: 100%; height: 100%; max-height: none; margin: 0; }
-.stamp { position: absolute; left: 0; bottom: 4%; width: clamp(5.5rem, 24%, 8rem); padding: .4rem .4rem .5rem; background: var(--bg); border: 1px solid var(--line); opacity: 0; }
+.stamp { position: absolute; left: 0; bottom: 4%; padding: .5rem .75rem .6rem; background: var(--bg); border: 1px solid var(--line); opacity: 0; }
 .stamp.in { opacity: 1; transition: opacity .5s .9s; }
-.stamp-photo { aspect-ratio: 4 / 5; background: var(--box) center / cover; }
-.stamp figcaption { margin-top: .4rem; color: var(--ink); }
-#stamp-n { color: var(--muted); }
+.stamp .label { display: block; }
+#stamp-name { display: block; font: 400 var(--t-lead)/1.15 var(--serif); letter-spacing: -.01em; margin-top: .2rem; }
 
 @media (min-width: 860px) {
   .globe { position: absolute; right: 0; top: 0; width: 46%; height: calc(100% - 5.5rem); max-height: none; margin: 0; }
