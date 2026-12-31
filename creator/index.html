@@ -27,7 +27,11 @@
       <p class="label sq"><span id="clock">Berlin</span></p>
       <h1 class="long">Engineer in Berlin. Creator after work.</h1>
       <p class="story">I am from Delhi. I worked in Bengaluru, and I moved to Berlin in November 2023. After work I make reels about software engineering and about travel.</p>
-      <canvas id="top-art" data-scene="creator" aria-hidden="true"></canvas>
+      <div class="globe" aria-hidden="true">
+        <canvas id="top-art" data-scene="creator"></canvas>
+        <!-- Task 9 (on the Air): one photo of him for each country goes into .stamp-photo. -->
+        <figure class="stamp"><div class="stamp-photo"></div><figcaption class="label"><span id="stamp-n">01</span> <span id="stamp-name">India</span></figcaption></figure>
+      </div>
       <dl class="facts">
         <div><dt class="label">// Pages</dt><dd>2 on Instagram</dd></div>
         <div><dt class="label">// Topics</dt><dd>Engineering and travel</dd></div>
@@ -104,6 +108,8 @@
     <a href="TODO(G1)">Topmate</a>
   </footer>
   </div>
+  <script src="/assets/vendor/d3-array.min.js" defer></script>
+  <script src="/assets/vendor/d3-geo.min.js" defer></script>
   <script src="/assets/vendor/lenis.min.js" defer></script>
   <script src="/assets/vendor/gsap.min.js" defer></script>
   <script src="/assets/vendor/ScrollTrigger.min.js" defer></script>

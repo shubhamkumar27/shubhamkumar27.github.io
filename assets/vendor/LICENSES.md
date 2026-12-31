@@ -13,3 +13,8 @@ The files are copies from the npm packages. The only change: the source-map comm
 
 Country borders made from the npm package `world-atlas` 2.0.2 (`countries-110m.json`), rounded to 0.1 degree.
 The package has the ISC licence, Copyright 2013-2019 Michael Bostock. Its data is Natural Earth, which is in the public domain.
+
+## d3-array 3.2.4 and d3-geo 3.1.1 (creator page only)
+
+ISC licence, Copyright 2010-2024 Mike Bostock. Files from the npm packages, `dist/*.min.js`.
+The land shapes in `assets/data/world.json` come from `land-110m.json` of `world-atlas`.

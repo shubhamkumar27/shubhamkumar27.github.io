@@ -160,10 +160,23 @@ footer a:hover { color: var(--accent); }
 }
 @media (min-width: 860px) {
   #top-art { position: absolute; z-index: -1; right: 0; top: 0; width: 55%; height: calc(100% - 5.5rem); max-height: none; margin: 0; }
-  .top:not(.home) #top-art { width: 46%; }
   .top.home { padding-top: var(--s3); }
   .under { grid-template-columns: auto minmax(0, 1fr); align-items: end; gap: var(--s4); margin-top: var(--s4); }
   .shot { width: clamp(9rem, 12vw, 12rem); order: -1; }
+}
+
+/* Creator page: the globe, and a small card with the country that is lit. */
+.globe { position: relative; height: 78vw; max-height: 26rem; margin-top: var(--s3); }
+.globe #top-art { position: absolute; z-index: 0; left: 0; top: 0; right: auto; width: 100%; height: 100%; max-height: none; margin: 0; }
+.stamp { position: absolute; left: 0; bottom: 4%; width: clamp(5.5rem, 24%, 8rem); padding: .4rem .4rem .5rem; background: var(--bg); border: 1px solid var(--line); opacity: 0; }
+.stamp.in { opacity: 1; transition: opacity .5s .9s; }
+.stamp-photo { aspect-ratio: 4 / 5; background: var(--box) center / cover; }
+.stamp figcaption { margin-top: .4rem; color: var(--ink); }
+#stamp-n { color: var(--muted); }
+
+@media (min-width: 860px) {
+  .globe { position: absolute; right: 0; top: 0; width: 46%; height: calc(100% - 5.5rem); max-height: none; margin: 0; }
+  .stamp { left: 2%; }
 }
 
 /* Phone: the photo is beside the name. */
