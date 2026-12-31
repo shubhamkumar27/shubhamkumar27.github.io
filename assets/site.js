@@ -196,17 +196,20 @@
     var accent = css.getPropertyValue('--accent').trim(), ink = css.getPropertyValue('--ink').trim(), paper = css.getPropertyValue('--bg').trim();
     // In the order of his first visits. The point is the capital.
     var stops = [
-      ['India', 28.6, 77.2], ['Germany', 52.5, 13.4], ['Belgium', 50.85, 4.35], ['Poland', 52.2, 21], ['Austria', 48.2, 16.4],
-      ['France', 48.85, 2.35], ['Slovenia', 46.05, 14.5], ['Denmark', 55.7, 12.6], ['Sweden', 59.3, 18.1], ['Hungary', 47.5, 19.05],
-      ['Czechia', 50.1, 14.4], ['Netherlands', 52.4, 4.9], ['Greece', 38, 23.7], ['Spain', 40.4, -3.7], ['Croatia', 45.8, 16],
-      ['Slovakia', 48.15, 17.1], ['Switzerland', 46.95, 7.45], ['Italy', 41.9, 12.5], ['Vatican City', 41.9, 12.45], ['Bulgaria', 42.7, 23.3],
-      ['United Kingdom', 51.5, -.1]
+      ['India', 28.6, 77.2, 'in'], ['Germany', 52.5, 13.4, 'de'], ['Belgium', 50.85, 4.35, 'be'], ['Poland', 52.2, 21, 'pl'],
+      ['Austria', 48.2, 16.4, 'at'], ['France', 48.85, 2.35, 'fr'], ['Slovenia', 46.05, 14.5, 'si'], ['Denmark', 55.7, 12.6, 'dk'],
+      ['Sweden', 59.3, 18.1, 'se'], ['Hungary', 47.5, 19.05, 'hu'], ['Czechia', 50.1, 14.4, 'cz'], ['Netherlands', 52.4, 4.9, 'nl'],
+      ['Greece', 38, 23.7, 'gr'], ['Spain', 40.4, -3.7, 'es'], ['Croatia', 45.8, 16, 'hr'], ['Slovakia', 48.15, 17.1, 'sk'],
+      ['Switzerland', 46.95, 7.45, 'ch'], ['Italy', 41.9, 12.5, 'it'], ['Vatican City', 41.9, 12.45, 'va'], ['Bulgaria', 42.7, 23.3, 'bg'],
+      ['United Kingdom', 51.5, -.1, 'gb']
     ];
     var W = 0, H = 0, R = 0, world = null, MOVE = 1500, HOLD = 2100;
     var proj = d3.geoOrthographic().clipAngle(90).precision(.5), path = d3.geoPath(proj, ctx), lines = d3.geoGraticule10();
     var target = function (i) { return [-stops[i][2], -stops[i][1] * .7]; };
     var step = 0, t0 = null, from = target(0), rot = target(0), glow = 1;
     var nameEl = document.getElementById('stamp-name'), numEl = document.getElementById('stamp-n'), card = document.querySelector('.stamp');
+    // The photos are added on the Air only (tools/add_photos.sh). The script writes their country codes into data-photos.
+    var photoEl = document.querySelector('.stamp-photo'), photos = card ? (card.getAttribute('data-photos') || '').split(',') : [];
     function size() {
       var rect = gc.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
       W = rect.width; H = rect.height; R = Math.min(W, H) * .48; gc.width = W * dpr; gc.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -214,6 +217,7 @@
     function label() {
       if (!nameEl) return;
       nameEl.textContent = stops[step][0]; numEl.textContent = (step < 9 ? '0' : '') + (step + 1);
+      if (photoEl) photoEl.style.backgroundImage = photos.indexOf(stops[step][3]) >= 0 ? 'url(/assets/img/country-' + stops[step][3] + '.jpg)' : '';
       if (card) { card.classList.remove('in'); void card.offsetWidth; card.classList.add('in'); }
     }
     function fill(shape, color, alpha) { ctx.beginPath(); path(shape); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1; }
