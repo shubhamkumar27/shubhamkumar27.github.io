@@ -7,11 +7,17 @@
   var pages = document.querySelectorAll('[data-page]');
   if (pages.length && window.fetch) {
     fetch('/data/stats.json').then(function (r) { return r.json(); }).then(function (data) {
-      var fmt = function (n) { return typeof n === 'number' ? n.toLocaleString('en-GB') : null; };
+      // 1465933 becomes 1.47M, 5165 becomes 5,165
+      var fmt = function (n) {
+        if (typeof n !== 'number') return null;
+        if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
+        if (n >= 1e5) return Math.round(n / 1e3) + 'K';
+        return n.toLocaleString('en-GB');
+      };
       pages.forEach(function (card) {
         var d = data[card.getAttribute('data-page')] || {};
         var values = { followers: fmt(d.followers), reach_30d: fmt(d.reach_30d),
-          best_post: d.best_post && d.best_post.title && fmt(d.best_post.views) ? d.best_post.title + ' (' + fmt(d.best_post.views) + ' views)' : null };
+          best_post: d.best_post ? fmt(d.best_post.views) : null };
         Object.keys(values).forEach(function (key) {
           var el = card.querySelector('[data-stat="' + key + '"]');
           if (el && values[key]) el.textContent = values[key];
