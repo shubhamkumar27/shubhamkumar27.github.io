@@ -433,14 +433,12 @@
     // 8. Sunset scroll on the creator page: the top part goes from day to night during the scroll.
     var skyEl = document.querySelector('.sky'), bar = document.querySelector('.bar');
     if (skyEl) {
-      var wide = window.matchMedia('(min-width: 860px)').matches;
       gsap.to(sky, { night: 1, ease: 'none', onUpdate: function () {
           sky.flip = Math.max(0, Math.min(1, (sky.night - .47) * 16));
           skyEl.style.setProperty('--night', sky.night.toFixed(3)); skyEl.style.setProperty('--flip', sky.flip.toFixed(3));
         },
-        scrollTrigger: wide
-          ? { trigger: skyEl, start: function () { return 'top ' + (bar ? bar.offsetHeight : 0); }, end: '+=90%', pin: true, scrub: true, invalidateOnRefresh: true }
-          : { trigger: skyEl, start: 'top top', end: 'bottom 45%', scrub: true } });
+        // No hold of the page: the sunset runs while the top part scrolls away.
+        scrollTrigger: { trigger: skyEl, start: function () { return 'top ' + (bar ? bar.offsetHeight : 0); }, end: 'bottom 40%', scrub: true, invalidateOnRefresh: true } });
     }
 
     // 9. The route: one line goes through "My path", and each station lights up when the line is there.
