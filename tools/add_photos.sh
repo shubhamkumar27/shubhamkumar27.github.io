@@ -8,7 +8,8 @@ src="$1"; root="$(cd "$(dirname "$0")/.." && pwd)"; out="$root/assets/img"; mkdi
 shopt -s nullglob
 for f in "$src"/portrait.* "$src"/travel-*.*; do
   name="$(basename "${f%.*}")"
-  sips -s format jpeg -s formatOptions 82 -Z 1600 "$f" --out "$out/$name.jpg" >/dev/null
+  size=900; case "$name" in travel-*) size=720;; esac   # the places on the pages are small
+  sips -s format jpeg -s formatOptions 82 -Z "$size" "$f" --out "$out/$name.jpg" >/dev/null
   exiftool -overwrite_original -all= "$out/$name.jpg" >/dev/null   # removes GPS and device data
 done
 # The cutout keeps its clear background, so it stays a PNG.
