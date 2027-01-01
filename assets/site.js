@@ -1,6 +1,8 @@
 (function () {
   'use strict';
   // No motion when the visitor asks for less motion. "?motion=off" does the same for a check by hand.
+  // Creator page: 0 is day, 1 is night. The scroll sets it (sunset scroll).
+  var sky = { night: 0, flip: 0 };
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]motion=off/.test(window.location.search);
 
   // 1. Creator page: write the numbers of data/stats.json into the page. The HTML has the same numbers already.
@@ -199,7 +201,14 @@
     var gc = document.querySelector('canvas[data-scene="creator"]');
     if (!gc || !gc.getContext || !window.d3 || !d3.geoOrthographic || !window.fetch) return;
     var ctx = gc.getContext('2d'), css = getComputedStyle(document.documentElement);
-    var accent = css.getPropertyValue('--accent').trim(), ink = css.getPropertyValue('--ink').trim(), paper = css.getPropertyValue('--bg').trim();
+    var day = { accent: css.getPropertyValue('--accent').trim(), ink: css.getPropertyValue('--coal').trim(), paper: css.getPropertyValue('--paper').trim() };
+    var accent = day.accent, ink = day.ink, paper = day.paper;
+    // A mix of two colours of the design system
+    var blend = function (a, b, t) {
+      var x = parseInt(a.slice(1), 16), y = parseInt(b.slice(1), 16), c = function (s) { return Math.round((x >> s & 255) + ((y >> s & 255) - (x >> s & 255)) * t); };
+      return '#' + (16777216 + (c(16) << 16) + (c(8) << 8) + c(0)).toString(16).slice(1);
+    };
+    var stars = []; for (var si = 0; si < 70; si++) stars.push([Math.random(), Math.random(), .6 + Math.random() * 1.2]);
     // In the order of his first visits. The point is the capital.
     var stops = [
       ['India', 28.6, 77.2, 'in'], ['Germany', 52.5, 13.4, 'de'], ['Belgium', 50.85, 4.35, 'be'], ['Poland', 52.2, 21, 'pl'],
@@ -231,8 +240,21 @@
     function draw(time) {
       var shade, i, p;
       proj.translate([W / 2, H / 2]).scale(R * (1 - .2 * away)).rotate([rot[0] + lean.x * 14 + away * 50, rot[1] - lean.y * 10]);
+      var night = sky.night, rr = R * (1 - .2 * away);
+      ink = blend(day.ink, day.paper, sky.flip); paper = blend(day.paper, day.ink, night); accent = blend(day.accent, day.paper, sky.flip * .5);
       ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
-      fill({ type: 'Sphere' }, accent, .04);
+      if (night > .05) { // stars come out around the globe
+        ctx.fillStyle = ink;
+        for (i = 0; i < stars.length; i++) {
+          var sx = stars[i][0] * W, sy = stars[i][1] * H;
+          if (Math.pow(sx - W / 2, 2) + Math.pow(sy - H / 2, 2) < rr * rr * 1.1) continue;
+          ctx.globalAlpha = night * (.35 + .5 * Math.abs(Math.sin(time / 900 + i)));
+          ctx.beginPath(); ctx.arc(sx, sy, stars[i][2], 0, Math.PI * 2); ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+      fill({ type: 'Sphere' }, paper, night);
+      fill({ type: 'Sphere' }, accent, .04 + night * .1);
       ctx.beginPath(); path(lines); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .13; ctx.stroke(); ctx.globalAlpha = 1;
       if (world) {
         fill(world.land, accent, .13);
@@ -305,6 +327,17 @@
 
   if (still) return; // the page is complete without motion
 
+  // The name of the home page forms from dots on wide screens with a pointer. The code loads after the page.
+  var dots = !!document.querySelector('.top.home h1') && window.matchMedia('(min-width: 860px) and (hover: hover) and (pointer: fine)').matches;
+  if (dots) {
+    var root = document.documentElement, unhide = function () { root.classList.remove('dots-wait'); };
+    root.classList.add('dots-wait');
+    var late = setTimeout(unhide, 4000);
+    window.__dotsStarted = function () { clearTimeout(late); };
+    var loadDots = function () { var s = document.createElement('script'); s.src = '/assets/particles.js'; s.onerror = unhide; document.head.appendChild(s); };
+    if (document.readyState === 'complete') loadDots(); else window.addEventListener('load', loadDots);
+  }
+
   if (art) {
     var seen = true;
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(cv);
@@ -321,7 +354,7 @@
   // 5. Reveals and the line of the path
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
-    gsap.from('h1 i', { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .12 });
+    if (!dots) gsap.from('h1 i', { yPercent: 105, duration: 1, ease: 'power4.out', stagger: .12 });
     gsap.from('.top .label, .lead, .actions, .shot, .story, .facts div', { opacity: 0, y: 14, duration: .6, ease: 'power2.out', stagger: .06, delay: .45 });
     if (art) {
       gsap.to(art.state, { open: 1, duration: 1.6, ease: 'power3.out', delay: .3 });
@@ -397,10 +430,33 @@
       }
     }
 
+    // 8. Sunset scroll on the creator page: the top part goes from day to night during the scroll.
+    var skyEl = document.querySelector('.sky'), bar = document.querySelector('.bar');
+    if (skyEl) {
+      var wide = window.matchMedia('(min-width: 860px)').matches;
+      gsap.to(sky, { night: 1, ease: 'none', onUpdate: function () {
+          sky.flip = Math.max(0, Math.min(1, (sky.night - .47) * 16));
+          skyEl.style.setProperty('--night', sky.night.toFixed(3)); skyEl.style.setProperty('--flip', sky.flip.toFixed(3));
+        },
+        scrollTrigger: wide
+          ? { trigger: skyEl, start: function () { return 'top ' + (bar ? bar.offsetHeight : 0); }, end: '+=90%', pin: true, scrub: true, invalidateOnRefresh: true }
+          : { trigger: skyEl, start: 'top top', end: 'bottom 45%', scrub: true } });
+    }
+
+    // 9. The route: one line goes through "My path", and each station lights up when the line is there.
     var line = document.querySelector('.timeline');
     if (line) {
+      var stops = gsap.utils.toArray('.timeline li'), down = function () { return getComputedStyle(line).display !== 'grid'; };
+      line.classList.add('route');
       gsap.fromTo(line, { '--progress': 0 }, { '--progress': 1, ease: 'none',
-        scrollTrigger: { trigger: line, start: 'top 80%', end: 'top 30%', scrub: true } });
+        scrollTrigger: { trigger: line, start: 'top 82%', end: function () { return down() ? 'bottom 60%' : 'top 25%'; }, scrub: true, invalidateOnRefresh: true,
+          onUpdate: function (self) {
+            var vertical = down();
+            stops.forEach(function (li, i) {
+              var at = vertical ? li.offsetTop / line.offsetHeight : i / stops.length;
+              li.classList.toggle('lit', self.progress >= at + .02 || self.progress > .99);
+            });
+          } } });
     }
   }
 })();

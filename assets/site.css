@@ -32,7 +32,7 @@
 @media (min-width: 1200px) { :root { --edge: var(--s3); --pad: var(--s4); } }
 /* A dark part turns paper and coal round. About 30 % of each page is dark. */
 .dark { --bg: var(--coal); --ink: var(--paper); background: var(--bg); color: var(--ink); }
-:root, .dark {
+:root, .dark, .sky {
   --muted: color-mix(in srgb, var(--ink) 64%, var(--bg));
   --line: color-mix(in srgb, var(--ink) 14%, transparent);
   --tint: color-mix(in srgb, var(--ink) 4%, transparent);
@@ -41,6 +41,15 @@
   --hot: var(--accent);
 }
 .dark { --hot: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
+/* Sunset scroll: --night goes from 0 (day) to 1 (night). The sun glow is strongest at dusk. */
+/* --flip turns the text from dark to light in a short step at the middle, so the text is readable all the time. */
+.sky { --night: 0; --flip: 0; --bg: color-mix(in srgb, var(--coal) calc(var(--night) * 100%), var(--paper)); --ink: color-mix(in srgb, var(--paper) calc(var(--flip) * 100%), var(--coal));
+  --hot: color-mix(in srgb, var(--paper) calc(var(--flip) * 45%), var(--accent)); color: var(--ink);
+  background: radial-gradient(120% 90% at 72% calc(45% + var(--night) * 75%), color-mix(in srgb, var(--accent) calc(var(--night) * (1 - var(--night)) * 220%), transparent), transparent 70%) var(--bg); }
+/* Particle name: the text waits while the dots fly in. */
+.dots-wait .top.home h1 { color: transparent; }
+.top.home h1 { transition: color .35s; }
+.dots { position: absolute; z-index: 2; pointer-events: none; }
 
 * { box-sizing: border-box; margin: 0; }
 html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
@@ -117,9 +126,16 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 
 /* Path */
 .timeline { position: relative; margin: var(--s5) calc(var(--pad) * -1) calc(var(--s6) * -1); border-top: 1px solid var(--line); }
-.timeline::before { content: ""; position: absolute; top: -1px; left: 0; right: 0; height: 2px; background: var(--accent); transform-origin: left; transform: scaleX(var(--progress, 1)); }
+.timeline::before { content: ""; position: absolute; z-index: 1; top: 0; left: -1px; bottom: 0; width: 2px; background: var(--accent); transform-origin: top; transform: scaleY(var(--progress, 1)); }
 .timeline li { padding: var(--s3) var(--pad) var(--s4); border-bottom: 1px solid var(--line); }
 .timeline li:last-child { border-bottom: 0; }
+/* The route. Phone: the line goes down the left side. Wide: it goes along the top. */
+.timeline li { position: relative; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: var(--s3); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: transform .3s, background-color .3s; }
+.route li > * { transition: opacity .4s; }
+.route li:not(.lit) > * { opacity: .32; }
+.route li:not(.lit)::before { background: var(--box); transform: scale(.6); }
+.route li.lit::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
 .when { display: block; font: 380 var(--t-num)/1 var(--serif); letter-spacing: var(--track); font-variant-numeric: tabular-nums lining-nums; margin: var(--s2) 0 var(--s3); }
 .timeline p { color: var(--muted); margin-top: var(--s1); max-width: 34ch; }
 
@@ -199,6 +215,8 @@ footer a:hover { color: var(--hot); }
   .split > div:last-child { padding-top: var(--s4); }
   .timeline { display: grid; grid-template-columns: repeat(4, 1fr); }
   .timeline li { border-right: 1px solid var(--line); border-bottom: 0; min-height: 19rem; }
+  .timeline::before { top: -1px; left: 0; right: 0; bottom: auto; width: auto; height: 2px; transform-origin: left; transform: scaleX(var(--progress, 1)); }
+  .timeline li::before { left: var(--pad); top: -4px; }
   .timeline li:last-child { border-right: 0; }
   .rows > li > a, .rows > li.plain { grid-template-columns: 5rem minmax(0, 5fr) minmax(0, 6fr); align-items: baseline; }
   .offers li:first-child a { grid-template-columns: 5rem minmax(0, 1fr); }
