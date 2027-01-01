@@ -256,6 +256,7 @@ footer a { display: inline-flex; align-items: center; min-height: 48px; font-wei
 footer a:hover { color: var(--hot); }
 
 .lost { min-height: 70vh; padding: var(--s6) var(--pad); }
+.lost h1 + .summary { margin-top: var(--s3); }
 
 @media (min-width: 720px) {
   .facts { grid-template-columns: repeat(4, 1fr); }

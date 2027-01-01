@@ -328,6 +328,37 @@
     setTimeout(function () { a.classList.remove('went'); }, 1600);
   });
 
+  // 3b. Photo viewer: a click on a photo opens it in a frame with the place and the date.
+  var viewer, smooth; // smooth = the smooth scroll of section 4, when it runs
+  function openPhoto(img) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'viewer';
+      viewer.innerHTML = '<figure class="viewer-in"><img alt=""><figcaption><span class="viewer-place"></span><span class="label"></span></figcaption></figure>' +
+        '<button class="viewer-x label" type="button">Close</button>';
+      document.body.appendChild(viewer);
+      // A click outside the frame closes the viewer. The Escape key closes it too (the browser does that).
+      viewer.addEventListener('click', function (e) { if (!e.target.closest('.viewer-in')) viewer.close(); });
+      viewer.addEventListener('close', function () { if (smooth) smooth.start(); });
+    }
+    var big = viewer.querySelector('img');
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    big.width = img.naturalWidth; big.height = img.naturalHeight;
+    viewer.querySelector('.viewer-place').textContent = img.getAttribute('data-place');
+    viewer.querySelector('.label').textContent = img.getAttribute('data-date') || '';
+    if (smooth) smooth.stop();
+    viewer.showModal();
+  }
+  if (window.HTMLDialogElement) {
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest && e.target.closest('img[data-place]');
+      if (img) { e.preventDefault(); openPhoto(img); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-place]')) { e.preventDefault(); openPhoto(e.target); }
+    });
+  }
+
   if (still) return; // the page is complete without motion
 
   // The name of the home page forms from dots on wide screens with a pointer. The code loads after the page.
@@ -351,38 +382,8 @@
   // 4. Smooth scroll
   if (window.Lenis) {
     var lenis = new Lenis({ autoRaf: true, anchors: true });
+    smooth = lenis;
     if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
-  }
-
-  // 4b. Photo viewer: a click on a photo opens it in a frame with the place and the date.
-  var viewer;
-  function openPhoto(img) {
-    if (!viewer) {
-      viewer = document.createElement('dialog');
-      viewer.className = 'viewer';
-      viewer.innerHTML = '<figure class="viewer-in"><img alt=""><figcaption><span class="viewer-place"></span><span class="label"></span></figcaption></figure>' +
-        '<button class="viewer-x label" type="button">Close</button>';
-      document.body.appendChild(viewer);
-      // A click outside the frame closes the viewer. The Escape key closes it too (the browser does that).
-      viewer.addEventListener('click', function (e) { if (!e.target.closest('.viewer-in')) viewer.close(); });
-      viewer.addEventListener('close', function () { if (window.Lenis && lenis) lenis.start(); });
-    }
-    var big = viewer.querySelector('img');
-    big.src = img.currentSrc || img.src; big.alt = img.alt;
-    big.width = img.naturalWidth; big.height = img.naturalHeight;
-    viewer.querySelector('.viewer-place').textContent = img.getAttribute('data-place');
-    viewer.querySelector('.label').textContent = img.getAttribute('data-date') || '';
-    if (window.Lenis && lenis) lenis.stop();
-    viewer.showModal();
-  }
-  if (window.HTMLDialogElement) {
-    document.addEventListener('click', function (e) {
-      var img = e.target.closest && e.target.closest('img[data-place]');
-      if (img) { e.preventDefault(); openPhoto(img); }
-    });
-    document.addEventListener('keydown', function (e) {
-      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-place]')) { e.preventDefault(); openPhoto(e.target); }
-    });
   }
 
   // 5. Reveals and the line of the path
