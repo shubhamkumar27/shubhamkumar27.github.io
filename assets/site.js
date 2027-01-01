@@ -420,7 +420,7 @@
     // 7. Portrait: it opens like a shutter, then it turns to the pointer. The green frame moves the other way.
     var portrait = document.querySelector('.portrait'), rim = document.querySelector('.shot-frame');
     if (portrait && rim) {
-      gsap.from(portrait, { clipPath: 'inset(100% 0% 0% 0%)', duration: 1, ease: 'power4.out', delay: .55 });
+      gsap.from(portrait, { yPercent: 12, opacity: 0, duration: 1, ease: 'power4.out', delay: .55 }); // transform and opacity only
       gsap.from(rim, { x: 0, y: 0, opacity: 0, duration: .8, ease: 'back.out(2.5)', delay: 1.2 });
       if (hover) {
         gsap.set(portrait, { transformPerspective: 600 });

@@ -7,7 +7,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "creator/index.html", "404.html"]
+PAGES = ["index.html", "creator/index.html", "404.html", "privacy/index.html"]
 PROTECTED = {
     "askshubham/index.html": "0fb1df1ccbe0944ea506882eb62a7bdc49d414735bb76d89033d6e839b1a2a0c",
     "askshubham/privacy.html": "f69b817c494792195975875239195f33ee7df5413b1d22955ff7da4188fb2828",

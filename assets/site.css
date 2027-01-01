@@ -7,6 +7,7 @@
   --paper: #faf8f3;
   --coal: #151412;
   --accent: #1f5b45;
+  --ease: cubic-bezier(.22, 1, .36, 1); /* the one curve for motion: it slows into place */
   --dusk: #e8793a; /* only for the dusk glow of the sunset scroll on the creator page */
   --bg: var(--paper);
   --ink: var(--coal);
@@ -51,14 +52,14 @@
 .sky::before { background: var(--coal); transition: opacity 2s cubic-bezier(.37, 0, .63, 1); }
 .sky.night::before { opacity: 1; }
 .sky::after { background: radial-gradient(120% 95% at 72% 85%, var(--dusk), transparent 70%); }
-.sky.night::after { animation: dusk 2s ease-in-out; }
-.sky.day::after { animation: dawn 2s ease-in-out; }
+.sky.night::after { animation: dusk 2s cubic-bezier(.37, 0, .63, 1); }
+.sky.day::after { animation: dawn 2s cubic-bezier(.37, 0, .63, 1); }
 @keyframes dusk { 50% { opacity: .8; } }
 @keyframes dawn { 50% { opacity: .8; } }
-.sky * { transition: color .45s ease, border-color .45s ease, background-color .45s ease; }
+.sky * { transition: color .45s var(--ease), border-color .45s var(--ease), background-color .45s var(--ease); }
 /* Particle name: the text waits while the dots fly in. */
 .dots-wait .top.home h1 { color: transparent; }
-.top.home h1 { transition: color .35s; }
+.top.home h1 { transition: color .35s var(--ease); }
 .dots { position: absolute; z-index: 2; pointer-events: none; }
 
 * { box-sizing: border-box; margin: 0; }
@@ -66,6 +67,8 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
 html.lenis, html.lenis body { height: auto; }
 html.lenis { scroll-behavior: auto; }
 .lenis.lenis-stopped { overflow: hidden; }
+h1, h2, h3, .lead, .story { text-wrap: balance; }
+p, li, dd { text-wrap: pretty; }
 body { background: var(--bg); color: var(--ink); font: 400 var(--t-body)/1.55 var(--serif); }
 a { color: inherit; }
 a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
@@ -101,7 +104,7 @@ h1.long { font-size: var(--t-h2); line-height: .95; max-width: 14ch; }
 .story { font-size: var(--t-lead); line-height: 1.35; letter-spacing: -.01em; max-width: 30ch; margin-top: var(--s4); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--s1); margin-top: var(--s3); }
 .button { display: inline-flex; align-items: center; min-height: 48px; padding: 0 var(--s3); border: 1px solid var(--ink); border-radius: 4px; background: var(--bg);
-  font-weight: 500; font-size: var(--t-body); text-decoration: none; transition: background-color .15s, color .15s, border-color .15s, transform .1s; }
+  font-weight: 500; font-size: var(--t-body); text-decoration: none; transition: background-color .2s var(--ease), color .2s var(--ease), border-color .2s var(--ease), transform .2s var(--ease); }
 .button.main { background: var(--accent); border-color: var(--accent); color: var(--paper); }
 .button:hover { background: var(--ink); border-color: var(--ink); color: var(--bg); }
 /* Each link has 3 states: hover (above), press, and result (the script sets .went after a click). */
@@ -152,8 +155,8 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 .timeline li:last-child { border-bottom: 0; }
 /* The route. Phone: the line goes down the left side. Wide: it goes along the top. */
 .timeline li { position: relative; }
-.timeline li::before { content: ""; position: absolute; left: -4px; top: var(--s3); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: transform .3s, background-color .3s; }
-.route li > * { transition: opacity .4s; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: var(--s3); width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transition: transform .3s var(--ease), background-color .3s var(--ease); }
+.route li > * { transition: opacity .4s var(--ease); }
 .route li:not(.lit) > * { opacity: .32; }
 .route li:not(.lit)::before { background: var(--box); transform: scale(.6); }
 .route li.lit::before { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 20%, transparent); }
@@ -164,7 +167,7 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 .rows { margin: var(--s5) calc(var(--pad) * -1) calc(var(--s6) * -1); border-top: 1px solid var(--line); }
 .rows > li { border-bottom: 1px solid var(--line); }
 .rows > li:last-child { border-bottom: 0; }
-.rows > li > a, .rows > li.plain { display: grid; gap: var(--s1) var(--s4); padding: var(--s3) var(--pad); text-decoration: none; transition: background-color .2s; }
+.rows > li > a, .rows > li.plain { display: grid; gap: var(--s1) var(--s4); padding: var(--s3) var(--pad); text-decoration: none; transition: background-color .2s var(--ease); }
 .rows > li > a:hover { background: var(--tint); }
 .rows h3 { font-size: var(--t-lead); line-height: 1.15; letter-spacing: -.02em; }
 .rows p { color: var(--muted); max-width: 50ch; }
@@ -218,7 +221,7 @@ img.low { object-position: center 85%; }
 .words span::after { content: "\2022"; margin-left: .35em; color: var(--accent); -webkit-text-stroke: 0; font-style: normal; }
 .cutout { position: absolute; z-index: 3; left: 50%; bottom: 0; translate: -50% 0; width: clamp(11rem, 30vw, 24rem); aspect-ratio: 200 / 260; pointer-events: none; filter: drop-shadow(0 16px 24px var(--shade)); }
 .cutout svg, .cutout img { display: block; width: 100%; height: 100%; object-fit: contain; object-position: bottom; fill: var(--ink); }
-.cutout text { fill: var(--bg); font: 8px var(--mono); letter-spacing: .08em; }
+.cutout text { fill: var(--bg); font: var(--t-label) var(--mono); letter-spacing: .08em; }
 .print-in { padding: var(--s1); background: var(--bg); border: 1px solid var(--line); box-shadow: 0 16px 24px -16px var(--shade); will-change: transform; }
 .photo { aspect-ratio: 4 / 5; background: var(--box) center / cover; }
 .print figcaption { margin-top: var(--s1); }
@@ -258,7 +261,7 @@ footer a:hover { color: var(--hot); }
 .globe { position: relative; height: 78vw; max-height: 26rem; margin-top: var(--s3); }
 .globe #top-art { position: absolute; z-index: 0; left: 0; top: 0; right: auto; width: 100%; height: 100%; max-height: none; margin: 0; }
 .stamp { position: absolute; left: 0; bottom: 4%; padding: var(--s1) var(--s2); background: var(--bg); border: 1px solid var(--line); opacity: 0; }
-.stamp.in { opacity: 1; transition: opacity .5s .9s; }
+.stamp.in { opacity: 1; transition: opacity .5s var(--ease) .9s; }
 .stamp .label { display: block; }
 #stamp-name { display: block; font: 400 var(--t-lead)/1.15 var(--serif); letter-spacing: -.01em; }
 
@@ -269,7 +272,7 @@ footer a:hover { color: var(--hot); }
 
 /* Phone: the photo is beside the name. */
 @media (max-width: 859px) {
-  .top.home h1 { font-size: clamp(2.5rem, 12.5vw, 6rem); }
+  .top.home { --t-h1: clamp(2.5rem, 12.5vw, 6rem); }  /* the same text style, with the phone value */
   .top.home .shot { position: absolute; right: var(--pad); top: var(--s5); width: min(26vw, 9rem); }
   .pop-chip { right: -4%; bottom: 30%; }
   .top.home .actions { margin-top: var(--s2); }
