@@ -316,7 +316,7 @@
         var gap = parseFloat(getComputedStyle(track).columnGap) || 0, width = track.scrollWidth + gap, n = 0;
         // Copies fill the row, so the loop has no visible end.
         while (track.scrollWidth < window.innerWidth * 1.3 + width && n++ < 8) set.forEach(function (item) {
-          var copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); track.appendChild(copy);
+          var copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); if (copy.tagName === 'A') copy.tabIndex = -1; track.appendChild(copy);
         });
         return { track: track, width: width, dir: +el.getAttribute('data-loop'), x: 0, hold: 1 };
       });

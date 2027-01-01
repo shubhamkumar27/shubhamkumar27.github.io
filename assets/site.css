@@ -143,6 +143,16 @@ h3 { font: 500 var(--t-h3)/1.25 var(--serif); letter-spacing: -.01em; }
 .reel .print:nth-child(even) { transform: translateY(.6rem) rotate(2deg); }
 .print { position: relative; }
 .print:hover { z-index: 2; }
+/* A reel card in the rows: the views as a large figure, and a link to the reel. */
+.clip { display: block; text-decoration: none; }
+.clip .print-in { display: block; }
+.clip .cover { display: flex; flex-direction: column; justify-content: flex-end; gap: .35rem; padding: .7rem; background: var(--ink) center / cover; color: var(--bg); }
+.clip .cover::before { content: ""; margin-bottom: auto; align-self: flex-end; border: .45rem solid transparent; border-left: .75rem solid var(--bg); border-right: 0; }
+.clip .cover .label { color: rgba(250, 248, 243, .72); }
+.clip .cover b { font: 380 clamp(1.7rem, 3.2vw, 2.7rem)/1 var(--serif); letter-spacing: var(--track); font-variant-numeric: lining-nums; }
+.clip:nth-child(4n) .cover { background-color: var(--accent); }
+.clip .cap { display: block; margin-top: .5rem; color: var(--ink); }
+.clip:hover .cap { color: var(--accent); }
 .words .reel-track { gap: 0; }
 .words span { font: 380 clamp(3.2rem, 9vw, 8rem)/1 var(--serif); letter-spacing: var(--track); white-space: nowrap; padding-right: .35em; color: transparent; -webkit-text-stroke: 1px var(--accent); }
 .words span:nth-child(3n + 2) { color: var(--accent); -webkit-text-stroke: 0; font-style: italic; }
