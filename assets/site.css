@@ -105,21 +105,14 @@ a.went:not(.button) { color: var(--hot); }
 .shot { position: relative; }
 .portrait { position: relative; aspect-ratio: 4 / 5; background: var(--box) center / cover; }
 .shot-frame { position: absolute; inset: 0; border: 1px solid var(--accent); transform: translate(var(--s1), var(--s1)); }
-/* Pop-out portrait: a cutout of him stands in a green block and his head comes out over the top edge. A badge turns at the corner. */
+/* Pop-out portrait: a cutout of him stands in a green block and his head comes out over the top edge. */
 .pop { rotate: -3deg; }
 .pop .shot-frame { inset: 20% 0 0; }
 .pop-block { position: absolute; inset: 20% 0 0; background: var(--accent); }
 .pop .portrait { background: radial-gradient(circle at 50% 24%, var(--ink) 0 17%, transparent 17.5%), radial-gradient(ellipse 46% 40% at 50% 100%, var(--ink) 0 99%, transparent 100%); }
 .pop img.portrait { background: none; aspect-ratio: 4 / 5; object-fit: cover; }
 .pop img.portrait.cut { object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 10px var(--shade)); }
-.pop-badge { position: absolute; z-index: 2; left: -20%; top: 6%; width: 52%; animation: turn 18s linear infinite; }
-.pop-badge circle { fill: var(--bg); stroke: var(--ink); stroke-width: 1; }
-.pop-badge text { font: 500 9.5px var(--mono); letter-spacing: .04em; fill: var(--ink); }
-.pop-badge .star { stroke: var(--accent); stroke-width: 3; stroke-linecap: round; fill: none; }
 .pop-chip { position: absolute; z-index: 2; right: -12%; bottom: 8%; padding: .25em .6em; background: var(--coal); color: var(--paper); font: var(--t-label) var(--mono); rotate: 6deg; white-space: nowrap; }
-.pop:hover .pop-badge { animation-duration: 5s; }
-@keyframes turn { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .pop-badge { animation: none; } }
 .facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin: var(--s4) calc(var(--pad) * -1) calc(var(--s4) * -1); background: var(--bg); }
 .facts div { padding: var(--s2) var(--pad); border-bottom: 1px solid var(--line); }
 .facts div:nth-child(odd) { border-right: 1px solid var(--line); }
@@ -266,7 +259,6 @@ footer a:hover { color: var(--hot); }
 @media (max-width: 859px) {
   .top.home h1 { font-size: clamp(2.5rem, 12.5vw, 6rem); }
   .top.home .shot { position: absolute; right: var(--pad); top: var(--s5); width: min(26vw, 9rem); }
-  .pop-badge { left: -22%; top: auto; bottom: -16%; }  /* clear of the name */
   .pop-chip { right: -4%; bottom: 30%; }
   .top.home .actions { margin-top: var(--s2); }
   .top.home .under { margin-top: calc(10vw + var(--s3)); }
