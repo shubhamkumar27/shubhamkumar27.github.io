@@ -225,8 +225,16 @@ img[data-place]:focus-visible { outline: 2px solid var(--hot); outline-offset: 3
 /* A reel card in the rows: the views as a large figure, and a link to the reel. */
 .clip { display: block; text-decoration: none; }
 .clip .print-in { display: block; }
-.clip .cover { display: flex; flex-direction: column; justify-content: flex-end; gap: var(--s1); padding: var(--s1); background: var(--ink) center / cover; color: var(--bg); }
-.clip .cover::before { content: ""; margin-bottom: auto; align-self: flex-end; border: .5rem solid transparent; border-left: 1rem solid var(--bg); border-right: 0; }
+.clip .cover { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; padding: var(--s1); background: var(--ink); color: var(--bg); }
+.clip .cover::before { content: ""; position: relative; z-index: 1; margin-bottom: auto; align-self: flex-end; border: .5rem solid transparent; border-left: 1rem solid var(--bg); border-right: 0; }
+.clip .meta { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--s1); }
+/* With the real cover of the reel: the picture fills the card, and the numbers sit on a dark band at the bottom. */
+.cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.cover:has(.cover-img) { --bg: var(--paper); --muted: color-mix(in srgb, var(--paper) 70%, var(--coal)); }
+.cover:has(.cover-img)::before { filter: drop-shadow(0 1px 3px var(--coal)); }
+.cover:has(.cover-img) .meta { flex-direction: row; align-items: baseline; margin: 0 calc(var(--s1) * -1) calc(var(--s1) * -1); padding: var(--s1); background: color-mix(in srgb, var(--coal) 82%, transparent); }
+.cover:has(.cover-img) .meta .label:first-child { display: none; }  /* the cover says what the reel is */
+.cover:has(.cover-img) .meta b { font-size: var(--t-lead); }
 .clip .cover .label { color: var(--muted); }
 .clip .cover b { font: 380 var(--t-num)/1 var(--serif); letter-spacing: var(--track); font-variant-numeric: lining-nums; }
 .clip:nth-child(4n) .cover { background-color: var(--accent); }
