@@ -120,6 +120,9 @@ a.went:not(.button) { color: var(--hot); }
 .pop-block { position: absolute; inset: 20% 0 0; background: var(--accent); }
 .pop .portrait { background: radial-gradient(circle at 50% 24%, var(--ink) 0 17%, transparent 17.5%), radial-gradient(ellipse 46% 40% at 50% 100%, var(--ink) 0 99%, transparent 100%); }
 .pop img.portrait { background: none; aspect-ratio: 4 / 5; object-fit: cover; }
+/* A complete photo (no cutout): the photo fills the frame, and the green block sits behind it as an offset plate. */
+.pop:has(img.portrait:not(.cut)) .pop-block { inset: 0; translate: var(--s1) var(--s1); }
+.pop:has(img.portrait:not(.cut)) .shot-frame { display: none; }
 .pop img.portrait.cut { object-fit: contain; object-position: bottom; filter: drop-shadow(0 6px 10px var(--shade)); }
 .pop-chip { position: absolute; z-index: 2; right: -12%; bottom: 8%; padding: .25em .6em; background: var(--coal); color: var(--paper); font: var(--t-label) var(--mono); rotate: 6deg; white-space: nowrap; }
 .facts { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); margin: var(--s4) calc(var(--pad) * -1) calc(var(--s4) * -1); background: var(--bg); }
