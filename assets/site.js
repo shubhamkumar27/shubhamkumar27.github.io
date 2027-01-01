@@ -218,17 +218,17 @@
       ['Switzerland', 46.95, 7.45, 'ch'], ['Italy', 41.9, 12.5, 'it'], ['Vatican City', 41.9, 12.45, 'va'], ['Bulgaria', 42.7, 23.3, 'bg'],
       ['United Kingdom', 51.5, -.1, 'gb']
     ];
-    var W = 0, H = 0, R = 0, world = null, MOVE = 1500, HOLD = 2100;
+    var W = 0, H = 0, R = 0, world = null, flipSoft = 0, MOVE = 1500, HOLD = 2100;
     // A colour of the design system with an alpha value, for the canvas
     var tone = function (hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
     // The globe leans to the pointer, and a scroll turns it and makes it smaller.
     var aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 }, away = 0;
-    var proj = d3.geoOrthographic().clipAngle(90).precision(.5), path = d3.geoPath(proj, ctx), lines = d3.geoGraticule10();
+    var proj = d3.geoOrthographic().clipAngle(90).precision(0)  /* no resampling: the map lines have enough points, and a frame costs much less */, path = d3.geoPath(proj, ctx), lines = d3.geoGraticule10();
     var target = function (i) { return [-stops[i][2], -stops[i][1] * .7]; };
     var step = 0, t0 = null, from = target(0), rot = target(0), glow = 1;
     var nameEl = document.getElementById('stamp-name'), numEl = document.getElementById('stamp-n'), card = document.querySelector('.stamp');
     function size() {
-      var rect = gc.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 2);
+      var rect = gc.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = rect.width; H = rect.height; R = Math.min(W, H) * .48; gc.width = W * dpr; gc.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
     function label() {
@@ -241,7 +241,8 @@
       var shade, i, p;
       proj.translate([W / 2, H / 2]).scale(R * (1 - .2 * away)).rotate([rot[0] + lean.x * 14 + away * 50, rot[1] - lean.y * 10]);
       var night = sky.night, rr = R * (1 - .2 * away);
-      ink = blend(day.ink, day.paper, sky.flip); paper = blend(day.paper, day.ink, night); accent = blend(day.accent, day.paper, sky.flip * .5);
+      flipSoft += (sky.flip - flipSoft) * .22; // the lines of the globe change colour softly, with the text
+      ink = blend(day.ink, day.paper, flipSoft); paper = blend(day.paper, day.ink, night); accent = blend(day.accent, day.paper, flipSoft * .5);
       ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
       if (night > .05) { // stars come out around the globe
         ctx.fillStyle = ink;
@@ -289,7 +290,7 @@
       // The globe turns to the country, then it moves on slowly while the country is lit.
       rot = [from[0] + (to[0] - from[0]) * f - Math.max(0, t - MOVE) * .0012, from[1] + (to[1] - from[1]) * f];
       glow = Math.max(0, Math.min(1, (t - MOVE * .65) / 450));
-      lean.x += (aim.x - lean.x) * .06; lean.y += (aim.y - lean.y) * .06;
+      lean.x += (aim.x - lean.x) * .12; lean.y += (aim.y - lean.y) * .12;
       away = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * .8)));
       draw(time);
     }
@@ -306,7 +307,9 @@
     var seen = true;
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(gc);
     window.addEventListener('pointermove', function (e) { aim.x = e.clientX / window.innerWidth - .5; aim.y = e.clientY / window.innerHeight - .5; });
-    (function loop(time) { if (seen && !document.hidden) frame(time); requestAnimationFrame(loop); })(performance.now());
+    // The globe is the costly part of the page. It draws about 30 times a second, so the scroll and the sunset keep the full frame rate.
+    var lastDraw = 0;
+    (function loop(time) { if (seen && !document.hidden && time - lastDraw > 30) { lastDraw = time; frame(time); } requestAnimationFrame(loop); })(performance.now());
   })();
 
   // 3c. Link states. The link of the section in view is marked, and a link shows for a moment that the click worked.
@@ -433,13 +436,17 @@
     // 8. Sunset scroll on the creator page: the top part goes from day to night during the scroll.
     var skyEl = document.querySelector('.sky'), bar = document.querySelector('.bar');
     if (skyEl) {
-      // The first scroll starts the sunset. It then runs by itself in 1.6 s, so the visitor sees the complete night
+      // The first scroll starts the sunset. It then runs by itself in 2 s, so the visitor sees the complete night
       // while the top part is still in view. Back at the top of the page, the day comes back.
-      gsap.to(sky, { night: 1, duration: 1.6, ease: 'power1.inOut', onUpdate: function () {
-          sky.flip = sky.night > .55 ? 1 : 0; // one step, with no grey text between: dark text on the bright dusk, light text on the dark one
-          skyEl.style.setProperty('--night', sky.night.toFixed(3)); skyEl.style.setProperty('--flip', sky.flip.toFixed(3));
+      // The styles make the change (class "night"). The tween below only feeds the colours of the globe canvas and
+      // sets the class "flip" at the middle: dark text on the bright dusk, light text on the dark one.
+      gsap.to(sky, { night: 1, duration: 2, ease: 'sine.inOut', onUpdate: function () {
+          var flip = sky.night > .5 ? 1 : 0;
+          if (flip !== sky.flip) { sky.flip = flip; skyEl.classList.toggle('flip', !!flip); }
         },
-        scrollTrigger: { start: 24, end: 'max', toggleActions: 'play none none reverse' } });
+        scrollTrigger: { start: 24, end: 'max',
+          onEnter: function (self) { skyEl.classList.remove('day'); skyEl.classList.add('night'); self.animation.play(); },
+          onLeaveBack: function (self) { skyEl.classList.remove('night'); skyEl.classList.add('day'); self.animation.reverse(); } } });
     }
 
     // 9. The route: one line goes through "My path", and each station lights up when the line is there.

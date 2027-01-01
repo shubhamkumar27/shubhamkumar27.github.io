@@ -42,11 +42,20 @@
   --hot: var(--accent);
 }
 .dark { --hot: color-mix(in srgb, var(--accent) 45%, var(--paper)); }
-/* Sunset scroll: --night goes from 0 (day) to 1 (night). The sun glow is strongest at dusk. */
-/* --flip turns the text from dark to light in a short step at the middle, so the text is readable all the time. */
-.sky { --night: 0; --flip: 0; --bg: color-mix(in srgb, var(--coal) calc(var(--night) * 100%), var(--paper)); --ink: color-mix(in srgb, var(--paper) calc(var(--flip) * 100%), var(--coal));
-  --hot: color-mix(in srgb, var(--paper) calc(var(--flip) * 45%), var(--accent)); color: var(--ink);
-  background: radial-gradient(120% 90% at 72% calc(45% + var(--night) * 75%), color-mix(in srgb, var(--dusk) calc(var(--night) * (1 - var(--night)) * 300%), transparent), transparent 70%) var(--bg); }
+/* Sunset scroll. The browser makes the change with opacity only, on two layers behind the text: a dark layer (night)
+   and an orange glow (dusk). So the change stays smooth also when the globe is busy. The class "flip" turns the text
+   from dark to light at the middle, in a short fade. */
+.sky { position: relative; isolation: isolate; --bg: var(--paper); --ink: var(--coal); color: var(--ink); background: var(--paper); }
+.sky.flip { --bg: var(--coal); --ink: var(--paper); --hot: color-mix(in srgb, var(--paper) 45%, var(--accent)); }
+.sky::before, .sky::after { content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; pointer-events: none; will-change: opacity; }
+.sky::before { background: var(--coal); transition: opacity 2s cubic-bezier(.37, 0, .63, 1); }
+.sky.night::before { opacity: 1; }
+.sky::after { background: radial-gradient(120% 95% at 72% 85%, var(--dusk), transparent 70%); }
+.sky.night::after { animation: dusk 2s ease-in-out; }
+.sky.day::after { animation: dawn 2s ease-in-out; }
+@keyframes dusk { 50% { opacity: .8; } }
+@keyframes dawn { 50% { opacity: .8; } }
+.sky * { transition: color .45s ease, border-color .45s ease, background-color .45s ease; }
 /* Particle name: the text waits while the dots fly in. */
 .dots-wait .top.home h1 { color: transparent; }
 .top.home h1 { transition: color .35s; }
