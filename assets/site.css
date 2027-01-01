@@ -7,6 +7,7 @@
   --paper: #faf8f3;
   --coal: #151412;
   --accent: #1f5b45;
+  --dusk: #e8793a; /* only for the dusk glow of the sunset scroll on the creator page */
   --bg: var(--paper);
   --ink: var(--coal);
 
@@ -45,7 +46,7 @@
 /* --flip turns the text from dark to light in a short step at the middle, so the text is readable all the time. */
 .sky { --night: 0; --flip: 0; --bg: color-mix(in srgb, var(--coal) calc(var(--night) * 100%), var(--paper)); --ink: color-mix(in srgb, var(--paper) calc(var(--flip) * 100%), var(--coal));
   --hot: color-mix(in srgb, var(--paper) calc(var(--flip) * 45%), var(--accent)); color: var(--ink);
-  background: radial-gradient(120% 90% at 72% calc(45% + var(--night) * 75%), color-mix(in srgb, var(--accent) calc(var(--night) * (1 - var(--night)) * 220%), transparent), transparent 70%) var(--bg); }
+  background: radial-gradient(120% 90% at 72% calc(45% + var(--night) * 75%), color-mix(in srgb, var(--dusk) calc(var(--night) * (1 - var(--night)) * 300%), transparent), transparent 70%) var(--bg); }
 /* Particle name: the text waits while the dots fly in. */
 .dots-wait .top.home h1 { color: transparent; }
 .top.home h1 { transition: color .35s; }

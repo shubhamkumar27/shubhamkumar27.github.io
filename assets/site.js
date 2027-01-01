@@ -436,7 +436,7 @@
       // The first scroll starts the sunset. It then runs by itself in 1.6 s, so the visitor sees the complete night
       // while the top part is still in view. Back at the top of the page, the day comes back.
       gsap.to(sky, { night: 1, duration: 1.6, ease: 'power1.inOut', onUpdate: function () {
-          sky.flip = Math.max(0, Math.min(1, (sky.night - .47) * 16));
+          sky.flip = sky.night > .55 ? 1 : 0; // one step, with no grey text between: dark text on the bright dusk, light text on the dark one
           skyEl.style.setProperty('--night', sky.night.toFixed(3)); skyEl.style.setProperty('--flip', sky.flip.toFixed(3));
         },
         scrollTrigger: { start: 24, end: 'max', toggleActions: 'play none none reverse' } });
