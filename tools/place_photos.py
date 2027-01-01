@@ -2,10 +2,12 @@
 """Run on the Air only, after tools/add_photos.sh. It puts the photos of assets/img into the two pages.
 
 Usage: tools/place_photos.py <alts.json>
-alts.json: {"portrait": "...", "cutout": "...", "travel-1": "...", ..., "low": ["portrait", "travel-2"]}
-(one sentence for each photo: what it shows; "low" names the photos with the subject in the lower half)
+alts.json: {"portrait": "...", "cutout": "...", "travel-1": "...", ..., "low": ["portrait", "travel-2"],
+            "where": {"travel-1": ["City, Country", "Month Year"], ...}}
+(one sentence for each photo: what it shows; "low" names the photos with the subject in the lower half;
+"where" gives the place and the date: a photo with an entry opens in the viewer on a click)
 """
-import json, pathlib, re, subprocess, sys
+import html, json, pathlib, re, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 IMG = ROOT / "assets/img"
@@ -22,7 +24,11 @@ def img(name, cls, ext="jpg", lazy=True):
     alt = alts[name].replace('"', "&quot;")
     if name in alts.get("low", []):
         cls += " low"  # the subject is in the lower half of the photo
-    return f'<img class="{cls}" src="/assets/img/{name}.{ext}" alt="{alt}" width="{w}" height="{h}"' + (' loading="lazy">' if lazy else ">")
+    more = ""
+    if name in alts.get("where", {}):
+        place, date = (html.escape(v, quote=True) for v in alts["where"][name])
+        more = f' data-place="{place}" data-date="{date}" tabindex="0" role="button" aria-haspopup="dialog"'
+    return f'<img class="{cls}" src="/assets/img/{name}.{ext}" alt="{alt}" width="{w}" height="{h}"{more}' + (' loading="lazy">' if lazy else ">")
 
 
 home = ROOT / "index.html"

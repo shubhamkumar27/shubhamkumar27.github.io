@@ -196,6 +196,23 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 img.portrait, img.photo { display: block; width: 100%; height: auto; object-fit: cover; }
 img.low { object-position: center 85%; }
 
+/* Photo viewer: the photo opens in a paper frame, with the place and the date below it. */
+img[data-place] { cursor: zoom-in; }
+img[data-place]:focus-visible { outline: 2px solid var(--hot); outline-offset: 3px; }
+.viewer { margin: auto; max-width: none; max-height: none; padding: 0; border: 0; background: none; color: var(--coal); overflow: visible; }
+.viewer::backdrop { background: color-mix(in srgb, var(--coal) 86%, transparent); }
+.viewer[open] { animation: viewer-in .35s var(--ease); }
+.viewer[open]::backdrop { animation: viewer-fade .35s var(--ease); }
+@keyframes viewer-in { from { opacity: 0; transform: translateY(var(--s3)) rotate(-2deg) scale(.96); } }
+@keyframes viewer-fade { from { opacity: 0; } }
+.viewer-in { margin: 0; padding: var(--s2) var(--s2) 0; background: var(--paper); box-shadow: 0 24px 48px -16px var(--coal); }
+.viewer-in img { display: block; width: auto; height: auto; max-width: min(88vw, 60rem); max-height: 72vh; }
+.viewer-in figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--s3); padding: var(--s2) 0; }
+.viewer-place { font-size: var(--t-lead); letter-spacing: -.015em; }
+.viewer-in .label { color: var(--coal); }
+.viewer-x { display: block; margin: var(--s2) auto 0; padding: var(--s2) var(--s3); min-height: 48px; border: 1px solid var(--paper); background: none; color: var(--paper); cursor: pointer; transition: opacity .2s var(--ease); }
+.viewer-x:hover { opacity: .7; }
+
 /* Photo stage: rows of prints move sideways without a stop, and a cutout of him stands in front. */
 .stage { position: relative; overflow: hidden; margin: var(--s4) calc(var(--pad) * -1) calc(var(--s6) * -1); padding: var(--s5) 0; border-top: 1px solid var(--line); background: var(--tint); }
 .reels { display: flex; flex-direction: column; gap: var(--s3); transform: rotate(-4deg) scale(1.1); }

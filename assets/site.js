@@ -354,6 +354,37 @@
     if (window.ScrollTrigger) lenis.on('scroll', ScrollTrigger.update);
   }
 
+  // 4b. Photo viewer: a click on a photo opens it in a frame with the place and the date.
+  var viewer;
+  function openPhoto(img) {
+    if (!viewer) {
+      viewer = document.createElement('dialog');
+      viewer.className = 'viewer';
+      viewer.innerHTML = '<figure class="viewer-in"><img alt=""><figcaption><span class="viewer-place"></span><span class="label"></span></figcaption></figure>' +
+        '<button class="viewer-x label" type="button">Close</button>';
+      document.body.appendChild(viewer);
+      // A click outside the frame closes the viewer. The Escape key closes it too (the browser does that).
+      viewer.addEventListener('click', function (e) { if (!e.target.closest('.viewer-in')) viewer.close(); });
+      viewer.addEventListener('close', function () { if (window.Lenis && lenis) lenis.start(); });
+    }
+    var big = viewer.querySelector('img');
+    big.src = img.currentSrc || img.src; big.alt = img.alt;
+    big.width = img.naturalWidth; big.height = img.naturalHeight;
+    viewer.querySelector('.viewer-place').textContent = img.getAttribute('data-place');
+    viewer.querySelector('.label').textContent = img.getAttribute('data-date') || '';
+    if (window.Lenis && lenis) lenis.stop();
+    viewer.showModal();
+  }
+  if (window.HTMLDialogElement) {
+    document.addEventListener('click', function (e) {
+      var img = e.target.closest && e.target.closest('img[data-place]');
+      if (img) { e.preventDefault(); openPhoto(img); }
+    });
+    document.addEventListener('keydown', function (e) {
+      if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('img[data-place]')) { e.preventDefault(); openPhoto(e.target); }
+    });
+  }
+
   // 5. Reveals and the line of the path
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -376,7 +407,7 @@
         var gap = parseFloat(getComputedStyle(track).columnGap) || 0, width = track.scrollWidth + gap, n = 0;
         // Copies fill the row, so the loop has no visible end.
         while (track.scrollWidth < window.innerWidth * 1.3 + width && n++ < 8) set.forEach(function (item) {
-          var copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); if (copy.tagName === 'A') copy.tabIndex = -1; track.appendChild(copy);
+          var copy = item.cloneNode(true); copy.setAttribute('aria-hidden', 'true'); if (copy.tagName === 'A') copy.tabIndex = -1; var pic = copy.querySelector('img[tabindex]'); if (pic) pic.tabIndex = -1; track.appendChild(copy);
         });
         return { track: track, width: width, dir: +el.getAttribute('data-loop'), x: 0, hold: 1 };
       });
