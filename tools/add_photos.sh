@@ -9,7 +9,7 @@ shopt -s nullglob
 for f in "$src"/portrait.* "$src"/travel-*.*; do
   name="$(basename "${f%.*}")"
   size=900; case "$name" in travel-*) size=720;; esac   # the places on the pages are small
-  sips -s format jpeg -s formatOptions 82 -Z "$size" "$f" --out "$out/$name.jpg" >/dev/null
+  swift "$root/tools/prep_photo.swift" "$f" "$out/$name.jpg" "$size"   # upright, small, new file
   exiftool -overwrite_original -all= "$out/$name.jpg" >/dev/null   # removes GPS and device data
 done
 # The cutout keeps its clear background, so it stays a PNG.

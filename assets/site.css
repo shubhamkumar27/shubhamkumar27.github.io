@@ -170,6 +170,7 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 .split .summary + .summary { margin-top: var(--s2); }
 .as-of { margin-top: var(--s3); }
 img.portrait, img.photo { display: block; width: 100%; height: auto; object-fit: cover; }
+img.low { object-position: center 85%; }
 
 /* Photo stage: rows of prints move sideways without a stop, and a cutout of him stands in front. */
 .stage { position: relative; overflow: hidden; margin: var(--s4) calc(var(--pad) * -1) calc(var(--s6) * -1); padding: var(--s5) 0; border-top: 1px solid var(--line); background: var(--tint); }
