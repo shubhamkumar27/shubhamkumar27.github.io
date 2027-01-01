@@ -24,6 +24,12 @@
           if (el && values[key]) el.textContent = values[key];
         });
       });
+      // The date line: "2027-01-02" becomes "2 January 2027". A daily job on the server writes data/stats.json.
+      var when = document.querySelector('.as-of time'), day = /^(\d{4})-(\d\d)-(\d\d)$/.exec(data.as_of || '');
+      if (when && day) {
+        when.setAttribute('datetime', data.as_of);
+        when.textContent = +day[3] + ' ' + ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][day[2] - 1] + ' ' + day[1];
+      }
     }).catch(function () { /* the numbers of the HTML stay */ });
   }
 
