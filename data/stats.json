@@ -1,15 +1,11 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "askshubham": {
     "handle": "@askshubham.ai",
     "url": "https://www.instagram.com/askshubham.ai/",
     "about": "Backend interview questions and system design, as short reels",
     "followers": null,
-    "reach_30d": null,
-    "best_post": {
-      "title": "Reel of 29 December 2026",
-      "views": 5165
-    },
+    "reach_30d": 19946,
     "youtube": {
       "handle": "@askshubham_ai",
       "url": "https://www.youtube.com/@askshubham_ai",
@@ -20,13 +16,8 @@
     "handle": "@whatsnextshubham",
     "url": "https://www.instagram.com/whatsnextshubham/",
     "about": "Travel, lifestyle and humour: an Indian in Berlin",
-    "followers": 1779,
-    "reach_30d": 1465933,
-    "best_post": {
-      "title": "Reel of 18 December 2026",
-      "views": 1447211,
-      "url": "https://www.instagram.com/reel/DhFmTQCvWUl/"
-    },
-    "numbers_of": "2026-12-27"
+    "followers": 1829,
+    "reach_30d": 1662218,
+    "numbers_of": "2027-01-01"
   }
 }

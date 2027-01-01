@@ -9,7 +9,7 @@
   var pages = document.querySelectorAll('[data-page]');
   if (pages.length && window.fetch) {
     fetch('/data/stats.json').then(function (r) { return r.json(); }).then(function (data) {
-      // 1465933 becomes 1.47M, 5165 becomes 5,165
+      // 1662218 becomes 1.66M, 19946 becomes 19,946
       var fmt = function (n) {
         if (typeof n !== 'number') return null;
         if (n >= 1e6) return (n / 1e6).toFixed(2) + 'M';
@@ -18,8 +18,7 @@
       };
       pages.forEach(function (card) {
         var d = data[card.getAttribute('data-page')] || {};
-        var values = { followers: fmt(d.followers), reach_30d: fmt(d.reach_30d),
-          best_post: d.best_post ? fmt(d.best_post.views) : null };
+        var values = { followers: fmt(d.followers), reach_30d: fmt(d.reach_30d) };
         Object.keys(values).forEach(function (key) {
           var el = card.querySelector('[data-stat="' + key + '"]');
           if (el && values[key]) el.textContent = values[key];
