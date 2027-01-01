@@ -31,7 +31,7 @@ for code in codes:
         continue
     with tempfile.NamedTemporaryFile(suffix=".jpg") as raw:
         raw.write(get(html.unescape(found.group(1)))); raw.flush()
-        subprocess.run(["swift", *shlex.split(os.environ.get("SWIFT_FLAGS", "")), str(ROOT / "tools/prep_photo.swift"), raw.name, str(out), "480"], check=True, capture_output=True)
+        subprocess.run(["swift", *shlex.split(os.environ.get("SWIFT_FLAGS", "")), str(ROOT / "tools/prep_photo.swift"), raw.name, str(out), "760"], check=True, capture_output=True)
     subprocess.run(["exiftool", "-overwrite_original", "-all=", str(out)], check=True, capture_output=True)
     size = subprocess.run(["sips", "-g", "pixelWidth", "-g", "pixelHeight", str(out)], capture_output=True, text=True).stdout
     w, h = re.search(r"pixelWidth: (\d+)", size).group(1), re.search(r"pixelHeight: (\d+)", size).group(1)
