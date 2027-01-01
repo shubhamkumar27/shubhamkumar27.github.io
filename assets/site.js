@@ -8,7 +8,7 @@
   // 1. Creator page: write the numbers of data/stats.json into the page. The HTML has the same numbers already.
   var pages = document.querySelectorAll('[data-page]');
   if (pages.length && window.fetch) {
-    fetch('/data/stats.json').then(function (r) { return r.json(); }).then(function (data) {
+    fetch('/data/stats.json', { cache: 'no-cache' })  /* asks the server each time, so a new number shows at once */.then(function (r) { return r.json(); }).then(function (data) {
       // 1662218 becomes 1.66M, 19946 becomes 19,946
       var fmt = function (n) {
         if (typeof n !== 'number') return null;
