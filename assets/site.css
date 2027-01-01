@@ -301,6 +301,7 @@ footer a:hover { color: var(--hot); }
   .top.home { --t-h1: clamp(2.5rem, 12.5vw, 6rem); }  /* the same text style, with the phone value */
   .top.home .shot { position: absolute; right: var(--pad); top: var(--s5); width: min(26vw, 9rem); }
   .pop-chip { right: -4%; bottom: 30%; }
+  .pop:has(img.portrait:not(.cut)) .pop-chip { right: auto; left: 50%; bottom: 0; translate: -50% 70%; rotate: -3deg; }  /* below the photo, not on it */
   .top.home .actions { margin-top: var(--s2); }
   .top.home .under { margin-top: calc(10vw + var(--s3)); }
 }
