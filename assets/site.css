@@ -186,7 +186,7 @@ h3 { font: 500 var(--t-body)/1.25 var(--serif); letter-spacing: -.01em; }
 .pages h3 a { text-decoration: none; }
 .pages h3 a:hover { color: var(--hot); }
 .pages .about { color: var(--muted); max-width: 32ch; min-height: 3em; }
-.figures { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); }
+.figures { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2); margin-top: var(--s4); padding-top: var(--s3); border-top: 1px solid var(--line); }
 .figures div { display: flex; flex-direction: column; gap: var(--s1); }
 .figures dd { font: 380 var(--t-num)/1 var(--serif); letter-spacing: var(--track); font-variant-numeric: lining-nums; }
 .figures dd a { text-decoration-thickness: 1px; text-underline-offset: .15em; }
