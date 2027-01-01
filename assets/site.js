@@ -210,6 +210,10 @@
       ['United Kingdom', 51.5, -.1, 'gb']
     ];
     var W = 0, H = 0, R = 0, world = null, MOVE = 1500, HOLD = 2100;
+    // A colour of the design system with an alpha value, for the canvas
+    var tone = function (hex, a) { var n = parseInt(hex.slice(1), 16); return 'rgba(' + (n >> 16) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')'; };
+    // The globe leans to the pointer, and a scroll turns it and makes it smaller.
+    var aim = { x: 0, y: 0 }, lean = { x: 0, y: 0 }, away = 0;
     var proj = d3.geoOrthographic().clipAngle(90).precision(.5), path = d3.geoPath(proj, ctx), lines = d3.geoGraticule10();
     var target = function (i) { return [-stops[i][2], -stops[i][1] * .7]; };
     var step = 0, t0 = null, from = target(0), rot = target(0), glow = 1;
@@ -226,7 +230,7 @@
     function fill(shape, color, alpha) { ctx.beginPath(); path(shape); ctx.globalAlpha = alpha; ctx.fillStyle = color; ctx.fill(); ctx.globalAlpha = 1; }
     function draw(time) {
       var shade, i, p;
-      proj.translate([W / 2, H / 2]).scale(R).rotate(rot);
+      proj.translate([W / 2, H / 2]).scale(R * (1 - .2 * away)).rotate([rot[0] + lean.x * 14 + away * 50, rot[1] - lean.y * 10]);
       ctx.clearRect(0, 0, W, H); ctx.lineJoin = 'round';
       fill({ type: 'Sphere' }, accent, .04);
       ctx.beginPath(); path(lines); ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .13; ctx.stroke(); ctx.globalAlpha = 1;
@@ -240,9 +244,10 @@
         }
       }
       // A soft shade at the edge makes the round form
-      shade = ctx.createRadialGradient(W / 2 - R * .25, H / 2 - R * .3, R * .35, W / 2, H / 2, R);
-      shade.addColorStop(0, 'rgba(21,20,18,0)'); shade.addColorStop(1, 'rgba(21,20,18,.14)');
-      ctx.beginPath(); ctx.arc(W / 2, H / 2, R, 0, Math.PI * 2); ctx.fillStyle = shade; ctx.fill();
+      var r = R * (1 - .2 * away);
+      shade = ctx.createRadialGradient(W / 2 - r * .25, H / 2 - r * .3, r * .35, W / 2, H / 2, r);
+      shade.addColorStop(0, tone(ink, 0)); shade.addColorStop(1, tone(ink, .14));
+      ctx.beginPath(); ctx.arc(W / 2, H / 2, r, 0, Math.PI * 2); ctx.fillStyle = shade; ctx.fill();
       ctx.strokeStyle = accent; ctx.lineWidth = 1; ctx.globalAlpha = .8; ctx.stroke(); ctx.globalAlpha = 1;
       if (still) return;
       // The point of the country, with a ring that grows
@@ -262,6 +267,8 @@
       // The globe turns to the country, then it moves on slowly while the country is lit.
       rot = [from[0] + (to[0] - from[0]) * f - Math.max(0, t - MOVE) * .0012, from[1] + (to[1] - from[1]) * f];
       glow = Math.max(0, Math.min(1, (t - MOVE * .65) / 450));
+      lean.x += (aim.x - lean.x) * .06; lean.y += (aim.y - lean.y) * .06;
+      away = Math.max(0, Math.min(1, window.scrollY / (window.innerHeight * .8)));
       draw(time);
     }
     size();
@@ -276,8 +283,25 @@
     if (still) return;
     var seen = true;
     if (window.IntersectionObserver) new IntersectionObserver(function (e) { seen = e[0].isIntersecting; }).observe(gc);
+    window.addEventListener('pointermove', function (e) { aim.x = e.clientX / window.innerWidth - .5; aim.y = e.clientY / window.innerHeight - .5; });
     (function loop(time) { if (seen && !document.hidden) frame(time); requestAnimationFrame(loop); })(performance.now());
   })();
+
+  // 3c. Link states. The link of the section in view is marked, and a link shows for a moment that the click worked.
+  var marks = {};
+  Array.prototype.forEach.call(document.querySelectorAll('nav a[href^="#"]'), function (a) { marks[a.getAttribute('href').slice(1)] = a; });
+  if (window.IntersectionObserver) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) { if (marks[e.target.id]) marks[e.target.id].classList.toggle('here', e.isIntersecting); });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    Object.keys(marks).forEach(function (id) { var s = document.getElementById(id); if (s) spy.observe(s); });
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a');
+    if (!a) return;
+    a.classList.add('went');
+    setTimeout(function () { a.classList.remove('went'); }, 1600);
+  });
 
   if (still) return; // the page is complete without motion
 
