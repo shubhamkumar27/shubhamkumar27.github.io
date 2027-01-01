@@ -27,7 +27,12 @@ def img(name, cls, ext="jpg", lazy=True):
 
 home = ROOT / "index.html"
 text = home.read_text()
-text, n = re.subn(r'<div class="portrait" role="img" aria-label="[^"]*"></div>', img("portrait", "portrait", lazy=False), text)
+# A cutout of the portrait (portrait-cut.png) goes into the pop-out frame; without it the full photo goes there.
+cut = (IMG / "portrait-cut.png").exists()
+if cut:
+    alts.setdefault("portrait-cut", alts["portrait"])
+shot = img("portrait-cut", "portrait cut", ext="png", lazy=False) if cut else img("portrait", "portrait", lazy=False)
+text, n = re.subn(r'<div class="portrait" role="img" aria-label="[^"]*"></div>', lambda m: shot, text)
 assert n == 1, "portrait place not found"
 home.write_text(text)
 
